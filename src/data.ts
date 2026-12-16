@@ -8,25 +8,26 @@ export const SITE = {
   email: 'pietro.melchionda@proton.me',
   /** Public Web3Forms access key for the contact form (get it at web3forms.com). Empty = form off. */
   formKey: 'cbc37180-1c30-46a0-8a3f-c6a5c5486640',
-  /** Month and year shown as the last portfolio update on the Work page. */
-  updated: 'March 2026',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/pietro.melchionda/' },
     { label: 'Vimeo', href: 'https://vimeo.com/pietromel' },
   ],
 }
 
-export const NAV = [
-  { label: 'Work', to: '/work' },
-  { label: 'Contact', to: '/contact' },
+/** Menu entries: `id` picks the label from the language table in src/translations.ts. */
+export type NavId = 'home' | 'work' | 'contact' | 'threeD' | 'graphicDesign'
+
+export const NAV: { id: NavId; to: string }[] = [
+  { id: 'work', to: '/work' },
+  { id: 'contact', to: '/contact' },
 ]
 
-export const MENU = [
-  { label: 'Home', to: '/' },
-  { label: 'Work', to: '/work' },
-  { label: '3D', to: '/work?c=3D' },
-  { label: 'Graphic Design', to: '/work?c=Graphic+Design' },
-  { label: 'Contact', to: '/contact' },
+export const MENU: { id: NavId; to: string }[] = [
+  { id: 'home', to: '/' },
+  { id: 'work', to: '/work' },
+  { id: 'threeD', to: '/work?c=3D' },
+  { id: 'graphicDesign', to: '/work?c=Graphic+Design' },
+  { id: 'contact', to: '/contact' },
 ]
 
 export type HoloKind = 'knot' | 'sphere' | 'cloud' | 'scissors' | 'star' | 'prism'
@@ -110,23 +111,3 @@ export function projectImages(p: Project): string[] {
   return out
 }
 
-export const CATEGORY_META: Record<string, { art: HoloKind; blurb: string }> = {
-  Projects: { art: 'star', blurb: 'Video, VFX and mixed-media projects.' },
-  '3D': { art: 'sphere', blurb: '3D animation, product design, VR / 360° and stills.' },
-  'Graphic Design': { art: 'cloud', blurb: 'Logos, flyers, social media and art catalogs.' },
-}
-
-export const HOME = {
-  captionTop: 'Pietro Melchionda — Visual Artist & Motion Designer',
-  captionBottom: '3D animation, video editing, VFX, graphic design, photography and digital art',
-  headline: ['Pietro', 'Melchionda'],
-  reachOut: 'Get in touch',
-  ctaProjects: { title: ['Explore', 'all projects'], body: 'Browse every project, filter by category or search by name.' },
-  ctaContact: { title: ['Have a project', 'in mind?'], body: 'Write an email for collaborations, commissions or questions.', action: 'Send an email' },
-}
-
-export const ABOUT_QUOTE = {
-  text: 'Growing up in contact with computers, he cultivated a passion for computer science and its languages from a very young age. At the age of 12, trying to understand the origin of many amazing images found on the web, he discovered the existence of Photoshop: the program will become an inseparable companion and will open the doors of digital graphics to him. He completed his studies in Advertising Graphic Design while working as a graphic designer in a small studio in the town. After graduation he chose to shift his interest to art: he studied New Technologies for Art at the Academy of Fine Arts in Venice, discovering in the meantime the sculpture and painting, from which he is fascinated. He has participated in some exhibitions in Venice and in the province of Verona, alternating his artistic activity with that of the graphic designer.',
-  name: 'Marco Dolfin',
-  role: 'Art critic — 2018',
-}

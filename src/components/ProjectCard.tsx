@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 
 import type { Project } from '../data'
 import { projectImages, projectStats } from '../data'
+import { useT } from '../i18n'
 import { cx } from '../lib/cx'
 import { Badge } from './Bits'
 import { EditableImage } from './EditableImage'
@@ -10,6 +11,7 @@ import { EditableImage } from './EditableImage'
 /** A project tile: cover photo, category, year and title. */
 export function ProjectCard({ project, size = 'md', className, force }: { project: Project; size?: 'md' | 'lg'; className?: string; force?: string }) {
   const stats = projectStats(project)
+  const t = useT()
   const ratio = size === 'lg' ? '16 / 10' : '4 / 3'
   return (
     <Link
@@ -37,7 +39,7 @@ export function ProjectCard({ project, size = 'md', className, force }: { projec
       </div>
       <div className="flex flex-1 flex-col px-3 pt-4">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="caps text-muted">{project.category}</p>
+          <p className="caps text-muted">{t.categories[project.category] ?? project.category}</p>
           <p className="caps text-muted tabular-nums">{project.year}</p>
         </div>
         <h3
@@ -49,8 +51,8 @@ export function ProjectCard({ project, size = 'md', className, force }: { projec
           {project.title}
         </h3>
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {stats.images > 0 && <Badge tone="neutral">{stats.images} images</Badge>}
-          {stats.videos > 0 && <Badge tone="violet">{stats.videos} videos</Badge>}
+          {stats.images > 0 && <Badge tone="neutral">{t.project.images(stats.images)}</Badge>}
+          {stats.videos > 0 && <Badge tone="violet">{t.project.videos(stats.videos)}</Badge>}
         </div>
       </div>
     </Link>

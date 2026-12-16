@@ -4,23 +4,26 @@ import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 
 import { MENU, NAV, SITE } from '../data'
+import { useI18n } from '../i18n'
 import { cx } from '../lib/cx'
 import { IconButton } from './Button'
 import { Logo } from './Bits'
+import { LangSwitch } from './LangSwitch'
 import { Drawer } from './Overlay'
 
 /** Header row that sits inside the first card of every page. */
 export function Nav({ tone = 'white' }: { tone?: 'white' | 'night' }) {
   const [open, setOpen] = useState(false)
   const { pathname, hash } = useLocation()
+  const { t } = useI18n()
   const light = tone === 'night'
   return (
-    <header className="relative z-10 flex h-14 items-center justify-between gap-4">
-      <Link to="/" aria-label={`${SITE.name} home`} className="round flex items-center gap-2.5 rounded-full p-1 text-base font-semibold tracking-[-0.04em]">
+    <header className="relative z-10 flex h-14 items-center justify-between gap-3">
+      <Link to="/" aria-label={t.nav.homeAria(SITE.name)} className="round flex min-w-0 items-center gap-2.5 rounded-full p-1 text-base font-semibold tracking-[-0.04em]">
         <Logo light={light} />
-        <span>{SITE.name}</span>
+        <span className="truncate">{SITE.name}</span>
       </Link>
-      <nav aria-label="Main" className="hidden md:block">
+      <nav aria-label={t.nav.mainAria} className="hidden md:block">
         <ul className="flex items-center gap-[clamp(2rem,1rem+3.4vw,5.5rem)]">
           {NAV.map((item) => {
             const active = item.to.includes('#') ? pathname === '/' && hash === item.to.slice(1) : pathname.startsWith(item.to)
@@ -37,29 +40,35 @@ export function Nav({ tone = 'white' }: { tone?: 'white' | 'night' }) {
                     active && !light && 'text-violet',
                   )}
                 >
-                  {item.label}
+                  {t.nav[item.id]}
                 </NavLink>
               </li>
             )
           })}
         </ul>
       </nav>
-      <IconButton aria-label="Open menu" aria-expanded={open} aria-haspopup="dialog" tone={light ? 'light' : 'ink'} onClick={() => setOpen(true)}>
-        <svg viewBox="0 0 20 20" className="size-[18px]" aria-hidden>
-          <path d="M5 6.5h10M5 10h10M5 13.5h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      </IconButton>
-      <Drawer open={open} onClose={() => setOpen(false)} label="Site menu">
-        <nav aria-label="Menu" className="mt-6 flex-1">
+      <div className="flex shrink-0 items-center gap-2">
+        <LangSwitch tone={light ? 'night' : 'white'} />
+        <IconButton aria-label={t.nav.openMenu} aria-expanded={open} aria-haspopup="dialog" tone={light ? 'light' : 'ink'} onClick={() => setOpen(true)}>
+          <svg viewBox="0 0 20 20" className="size-[18px]" aria-hidden>
+            <path d="M5 6.5h10M5 10h10M5 13.5h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </IconButton>
+      </div>
+      <Drawer open={open} onClose={() => setOpen(false)} label={t.nav.siteMenu} closeLabel={t.nav.closeMenu}>
+        <div className="-mt-1 flex">
+          <LangSwitch tone="night" />
+        </div>
+        <nav aria-label={t.nav.menuAria} className="mt-6 flex-1">
           <ul className="flex flex-col">
             {MENU.map((item, i) => (
-              <motion.li key={item.label} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.li key={item.to} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
                 <Link
                   to={item.to}
                   onClick={() => setOpen(false)}
                   className="group display flex items-center justify-between border-b border-white/12 py-4 text-[clamp(2.2rem,1.6rem+2.4vw,3.6rem)] transition-colors hov:text-violet-light"
                 >
-                  {item.label}
+                  {t.nav[item.id]}
                   <ArrowUpRight className="size-8 opacity-0 transition-[opacity,transform] duration-[var(--duration-base)] group-hov:opacity-100" strokeWidth={1.4} aria-hidden />
                 </Link>
               </motion.li>
@@ -68,13 +77,13 @@ export function Nav({ tone = 'white' }: { tone?: 'white' | 'night' }) {
         </nav>
         <div className="mt-10 grid gap-6 text-sm text-night-muted sm:grid-cols-2">
           <div>
-            <p className="caps mb-2 text-white">Say hello</p>
+            <p className="caps mb-2 text-white">{t.nav.sayHello}</p>
             <a className="block min-h-10 py-2 break-all text-white underline-offset-4 hov:underline" href={`mailto:${SITE.email}`}>
               {SITE.email}
             </a>
           </div>
           <div>
-            <p className="caps mb-2 text-white">Follow</p>
+            <p className="caps mb-2 text-white">{t.nav.follow}</p>
             <ul className="grid grid-cols-2">
               {SITE.socials.map((s) => (
                 <li key={s.label}>

@@ -110,11 +110,11 @@ function ModalPanel({ onClose, title, description, children, className }: Omit<M
 }
 
 /** Full-height panel sliding in from the right (the site menu). */
-export function Drawer({ open, onClose, label, children, tone = 'night' }: { open: boolean; onClose: () => void; label: string; children: ReactNode; tone?: 'night' | 'white' }) {
+export function Drawer({ open, onClose, label, closeLabel = 'Close menu', children, tone = 'night' }: { open: boolean; onClose: () => void; label: string; closeLabel?: string; children: ReactNode; tone?: 'night' | 'white' }) {
   return createPortal(
     <AnimatePresence>
       {open && (
-        <DrawerPanel onClose={onClose} label={label} tone={tone}>
+        <DrawerPanel onClose={onClose} label={label} closeLabel={closeLabel} tone={tone}>
           {children}
         </DrawerPanel>
       )}
@@ -123,7 +123,7 @@ export function Drawer({ open, onClose, label, children, tone = 'night' }: { ope
   )
 }
 
-function DrawerPanel({ onClose, label, children, tone }: { onClose: () => void; label: string; children: ReactNode; tone: 'night' | 'white' }) {
+function DrawerPanel({ onClose, label, closeLabel, children, tone }: { onClose: () => void; label: string; closeLabel: string; children: ReactNode; tone: 'night' | 'white' }) {
   const ref = useRef<HTMLDivElement>(null)
   useFocusTrap(true, ref, onClose)
   return (
@@ -145,7 +145,7 @@ function DrawerPanel({ onClose, label, children, tone }: { onClose: () => void; 
         )}
       >
         <div className="flex justify-end">
-          <IconButton aria-label="Close menu" tone={tone === 'night' ? 'light' : 'ink'} onClick={onClose}>
+          <IconButton aria-label={closeLabel} tone={tone === 'night' ? 'light' : 'ink'} onClick={onClose}>
             <X className="size-5" />
           </IconButton>
         </div>

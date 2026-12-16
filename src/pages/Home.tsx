@@ -8,11 +8,13 @@ import { Card } from '../components/Card'
 import { Holo } from '../components/Holo'
 import { Nav } from '../components/Nav'
 import { ProjectCard } from '../components/ProjectCard'
-import { CATEGORIES, HOME, PROJECTS, SITE, projectStats } from '../data'
+import { CATEGORIES, PROJECTS, SITE, projectStats } from '../data'
+import { useT } from '../i18n'
 import { useDocumentTitle } from '../lib/storage'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 const YEARS = 2026 - 2015 + 1
+const HEADLINE = ['Pietro', 'Melchionda']
 
 /** Fisher-Yates shuffle: a new order on every page load. */
 function shuffle<T>(items: T[]): T[] {
@@ -25,6 +27,7 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 function Hero() {
+  const t = useT()
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-[var(--radius-card)] bg-card px-5 pt-3 pb-6 sm:px-8 lg:pb-9">
       <Nav />
@@ -40,23 +43,23 @@ function Hero() {
         </motion.div>
 
         {/* Captions, left */}
-        <p className="caps relative z-10 order-2 mt-10 max-w-[13rem] lg:absolute lg:top-[40%] lg:left-0 lg:mt-0 lg:max-w-[10rem]">{HOME.captionTop}</p>
+        <p className="caps relative z-10 order-2 mt-10 max-w-[13rem] lg:absolute lg:top-[40%] lg:left-0 lg:mt-0 lg:max-w-[10rem]">{t.home.captionTop}</p>
         <p className="caps relative z-10 order-5 mt-8 max-w-[15rem] self-end text-right lg:col-start-1 lg:row-start-4 lg:mt-0 lg:ml-[11%] lg:self-end lg:text-left">
-          {HOME.captionBottom}
+          {t.home.captionBottom}
         </p>
 
         {/* Right side: stats on top, then name, then get in touch */}
         <div className="relative z-10 order-1 mt-8 flex flex-col items-end gap-5 sm:mt-10 lg:contents">
           <div className="grid w-full grid-cols-3 gap-4 lg:relative lg:z-10 lg:col-start-2 lg:row-start-1 lg:flex lg:w-auto lg:justify-self-end lg:self-start lg:gap-[clamp(1.5rem,0.5rem+1.6vw,2.75rem)]">
-            <Stat value={PROJECTS.length} label={['Projects', 'in the portfolio']} plus={false} />
-            <Stat value={CATEGORIES.length} label={['Categories', 'of work']} plus={false} />
-            <Stat value={YEARS} label={['Years', 'of work']} plus={false} />
+            <Stat value={PROJECTS.length} label={t.home.stats.projects} plus={false} />
+            <Stat value={CATEGORIES.length} label={t.home.stats.categories} plus={false} />
+            <Stat value={YEARS} label={t.home.stats.years} plus={false} />
           </div>
           <h1
             id="hero-title"
             className="display relative z-10 mt-5 text-right text-[clamp(2.9rem,13.5vw,5.6rem)] sm:text-[clamp(3.6rem,11.4vw,7.4rem)] lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-end lg:justify-self-end lg:text-[min(8vw,13.5svh,8.4rem)]"
           >
-            {HOME.headline.map((line, i) => (
+            {HEADLINE.map((line, i) => (
               <span key={line} className="block overflow-hidden pr-[0.08em] pb-[0.04em]">
                 <motion.span className="block" initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1.1, delay: 0.15 + i * 0.12, ease: EASE }}>
                   {line}
@@ -70,7 +73,7 @@ function Hero() {
             transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
             className="relative z-10 lg:col-start-2 lg:row-start-4 lg:justify-self-end"
           >
-            <ArrowLink to="/contact">{HOME.reachOut}</ArrowLink>
+            <ArrowLink to="/contact">{t.home.reachOut}</ArrowLink>
           </motion.div>
         </div>
       </div>
@@ -80,14 +83,15 @@ function Hero() {
 
 function SelectedWork() {
   const [featured] = useState(() => shuffle(PROJECTS).slice(0, 6))
+  const t = useT()
   return (
     <section aria-labelledby="work-title" className="grid gap-2">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 pt-2 sm:px-2">
         <h2 id="work-title" className="caps text-muted">
-          Selected work
+          {t.home.selectedWork}
         </h2>
         <ArrowLink to="/work" size="sm">
-          All projects
+          {t.home.allProjects}
         </ArrowLink>
       </div>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -102,27 +106,28 @@ function SelectedWork() {
 }
 
 function Cta() {
+  const t = useT()
   return (
-    <section aria-label="Next steps" className="grid gap-2 lg:grid-cols-2">
+    <section aria-label={t.home.nextSteps} className="grid gap-2 lg:grid-cols-2">
       <Card className="flex flex-col justify-between gap-8 p-6 sm:p-8">
         <div>
-          <Title lines={HOME.ctaProjects.title} align="left" />
-          <p className="mt-4 max-w-md text-muted">{HOME.ctaProjects.body}</p>
+          <Title lines={t.home.ctaProjects.title} align="left" />
+          <p className="mt-4 max-w-md text-muted">{t.home.ctaProjects.body}</p>
         </div>
         <div>
           <ButtonLink to="/work" variant="solid" size="lg" iconRight={<ArrowRight className="size-5" />}>
-            Browse the portfolio
+            {t.home.ctaProjects.action}
           </ButtonLink>
         </div>
       </Card>
       <Card tone="violet" className="flex flex-col justify-between gap-8 p-6 sm:p-8">
         <div>
-          <Title lines={HOME.ctaContact.title} align="left" />
-          <p className="mt-4 max-w-md text-white/85">{HOME.ctaContact.body}</p>
+          <Title lines={t.home.ctaContact.title} align="left" />
+          <p className="mt-4 max-w-md text-white/85">{t.home.ctaContact.body}</p>
         </div>
         <div>
           <a href={`mailto:${SITE.email}`} className={buttonClass('light', 'lg', 'bg-white text-ink')}>
-            {HOME.ctaContact.action}
+            {t.home.ctaContact.action}
             <ArrowRight className="size-5" aria-hidden />
           </a>
         </div>
@@ -133,15 +138,14 @@ function Cta() {
 
 export function Home() {
   useDocumentTitle()
+  const t = useT()
   const videos = PROJECTS.reduce((n, p) => n + projectStats(p).videos, 0)
   return (
     <div className="grid gap-2 p-2">
       <Hero />
       <Cta />
       <SelectedWork />
-      <span className="sr-only">
-        {PROJECTS.length} projects with {videos} local videos.
-      </span>
+      <span className="sr-only">{t.home.srProjects(PROJECTS.length, videos)}</span>
     </div>
   )
 }

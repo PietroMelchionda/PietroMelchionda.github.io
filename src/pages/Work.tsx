@@ -8,11 +8,13 @@ import { Card } from '../components/Card'
 import { Holo } from '../components/Holo'
 import { PageHero } from '../components/Nav'
 import { ProjectCard } from '../components/ProjectCard'
-import { CATEGORIES, PROJECTS, SITE } from '../data'
+import { CATEGORIES, PROJECTS } from '../data'
+import { useT } from '../i18n'
 import { useDocumentTitle } from '../lib/storage'
 
 export function Work() {
-  useDocumentTitle('Work')
+  const t = useT()
+  useDocumentTitle(t.work.docTitle)
   const [params, setParams] = useSearchParams()
   const category = params.get('c') ?? ''
   const query = params.get('q') ?? ''
@@ -33,34 +35,36 @@ export function Work() {
     )
   }, [category, query])
 
+  const categoryLabel = (c: string) => t.categories[c] ?? c
+
   return (
     <div className="grid gap-2 p-2">
       <PageHero
-        title={['Selected', 'projects']}
-        eyebrow={`${PROJECTS.length} projects`}
-        intro="3D animation, video editing, VFX, graphic design, photography and digital art, from 2015 to today."
+        title={t.work.title}
+        eyebrow={t.work.eyebrow(PROJECTS.length)}
+        intro={t.work.intro}
         aside={
           <p className="caps mt-4 text-muted">
-            Last update: <span className="text-ink">{SITE.updated}</span>
+            {t.work.lastUpdate} <span className="text-ink">{t.updated}</span>
           </p>
         }
         art={<Holo kind="knot" motion className="opacity-90" />}
       />
       <Card className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+        <div role="group" aria-label={t.work.filterLabel} className="flex flex-wrap gap-2">
           <Chip selected={!category} onClick={() => update('c', '')}>
-            All
+            {t.work.all}
           </Chip>
           {CATEGORIES.map((c) => (
             <Chip key={c} selected={category === c} onClick={() => update('c', category === c ? '' : c)}>
-              {c}
+              {categoryLabel(c)}
               <span className="text-[13px] opacity-70 tabular-nums">{PROJECTS.filter((p) => p.category === c).length}</span>
             </Chip>
           ))}
         </div>
         <div className="round relative w-full rounded-full lg:w-80">
           <label htmlFor="work-search" className="sr-only">
-            Search projects
+            {t.work.searchLabel}
           </label>
           <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted" aria-hidden />
           <input
@@ -68,13 +72,13 @@ export function Work() {
             type="search"
             value={query}
             onChange={(e) => update('q', e.target.value)}
-            placeholder="Search projects or years"
+            placeholder={t.work.searchPlaceholder}
             className="round h-11 w-full rounded-full border border-line-strong bg-card pr-11 pl-11 text-[15px] placeholder:text-muted transition-[border-color,box-shadow] focus:border-violet focus:shadow-[var(--shadow-focus)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
               type="button"
-              aria-label="Clear search"
+              aria-label={t.work.clearSearch}
               onClick={() => update('q', '')}
               className="round absolute top-1/2 right-0.5 grid size-10 -translate-y-1/2 place-items-center rounded-full text-muted hov:text-ink"
             >
@@ -84,7 +88,7 @@ export function Work() {
         </div>
       </Card>
       <p className="sr-only" role="status">
-        {results.length} {results.length === 1 ? 'project' : 'projects'} shown
+        {t.work.shown(results.length)}
       </p>
       {results.length ? (
         <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
@@ -97,11 +101,11 @@ export function Work() {
       ) : (
         <Card>
           <EmptyState
-            title="No projects match"
-            body={`Nothing in ${category || 'the portfolio'} matches “${query}”. Try another word or clear the filters.`}
+            title={t.work.emptyTitle}
+            body={t.work.emptyBody(category ? categoryLabel(category) : '', query)}
             action={
               <Button variant="outline" onClick={() => setParams(new URLSearchParams(), { replace: true })}>
-                Clear filters
+                {t.work.clearFilters}
               </Button>
             }
           />

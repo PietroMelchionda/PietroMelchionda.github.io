@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
 import { ToastProvider } from './components/Overlay'
+import { LangProvider, useT } from './i18n'
 import { AdminProvider } from './lib/admin'
 import { Contact } from './pages/Contact'
 import { Home } from './pages/Home'
@@ -25,6 +26,15 @@ function ScrollManager() {
     return () => window.clearTimeout(t)
   }, [pathname, hash])
   return null
+}
+
+function SkipLink() {
+  const t = useT()
+  return (
+    <a href="#main" className="sr-only z-[100] rounded-full bg-violet px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      {t.skip}
+    </a>
+  )
 }
 
 function Pages() {
@@ -55,20 +65,20 @@ function Pages() {
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <ToastProvider>
-          <AdminProvider>
-            <ScrollManager />
-            <a href="#main" className="sr-only z-[100] rounded-full bg-violet px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-              Skip to content
-            </a>
-            <div id="top" className="flex min-h-svh flex-col">
-              <Pages />
-              <Footer />
-            </div>
-          </AdminProvider>
-        </ToastProvider>
-      </BrowserRouter>
+      <LangProvider>
+        <BrowserRouter>
+          <ToastProvider>
+            <AdminProvider>
+              <ScrollManager />
+              <SkipLink />
+              <div id="top" className="flex min-h-svh flex-col">
+                <Pages />
+                <Footer />
+              </div>
+            </AdminProvider>
+          </ToastProvider>
+        </BrowserRouter>
+      </LangProvider>
     </MotionConfig>
   )
 }

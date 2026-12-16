@@ -8,6 +8,7 @@ import { Card } from '../components/Card'
 import { EditableImage, EditOverlay } from '../components/EditableImage'
 import { Nav } from '../components/Nav'
 import { PROJECTS, getProject, projectImages, projectStats, type EmbedMedia, type GalleryMedia, type ImageMedia, type Media, type VideoMedia } from '../data'
+import { useT } from '../i18n'
 import { focusPosition, useAdmin } from '../lib/admin'
 import { useDocumentTitle } from '../lib/storage'
 import { NotFound } from './NotFound'
@@ -22,8 +23,6 @@ const PROVIDER_LABEL: Record<string, string> = {
   youtube: 'YouTube',
   vimeo: 'Vimeo',
   instagram: 'Instagram',
-  link: 'External link',
-  other: 'External link',
 }
 
 function MediaImage({ m, slug, index }: { m: ImageMedia; slug: string; index: number }) {
@@ -75,6 +74,7 @@ function MediaGallery({ m, slug, index }: { m: GalleryMedia; slug: string; index
 }
 
 function MediaVideo({ m, slug, index }: { m: VideoMedia; slug: string; index: number }) {
+  const t = useT()
   const ratio = m.width && m.height ? `${m.width} / ${m.height}` : '16 / 9'
   const posterKey = `video:${slug}:${index}:poster`
   const { overrides } = useAdmin()
@@ -96,7 +96,7 @@ function MediaVideo({ m, slug, index }: { m: VideoMedia; slug: string; index: nu
             style={{ aspectRatio: ratio }}
           >
             <source src={m.src} type="video/mp4" />
-            Your browser cannot play this video.
+            {t.project.cannotPlay}
           </video>
           {edit && m.poster && !started && (
             <>
@@ -108,7 +108,7 @@ function MediaVideo({ m, slug, index }: { m: VideoMedia; slug: string; index: nu
               />
               <button
                 type="button"
-                aria-label="Play video"
+                aria-label={t.project.playVideo}
                 onClick={() => videoRef.current?.play()}
                 className="round absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-violet text-white shadow-[var(--shadow-violet)] transition-transform duration-[var(--duration-base)] hover:scale-105"
               >
@@ -119,7 +119,7 @@ function MediaVideo({ m, slug, index }: { m: VideoMedia; slug: string; index: nu
           <EditOverlay idKey={posterKey} src={m.poster ?? m.src} label="Poster del video" ratio={ratio} />
         </div>
         <div className="flex items-center justify-between gap-3 px-3 pt-3 pb-2">
-          <p className="caps text-muted">Video</p>
+          <p className="caps text-muted">{t.project.video}</p>
           {m.duration > 0 && <p className="caps text-muted tabular-nums">{fmtDuration(m.duration)}</p>}
         </div>
       </Card>
@@ -128,7 +128,8 @@ function MediaVideo({ m, slug, index }: { m: VideoMedia; slug: string; index: nu
 }
 
 function MediaEmbed({ m, slug, index }: { m: EmbedMedia; slug: string; index: number }) {
-  const label = PROVIDER_LABEL[m.provider] ?? 'External link'
+  const t = useT()
+  const label = PROVIDER_LABEL[m.provider] ?? t.project.externalLink
   const host = (() => {
     try {
       return new URL(m.url).hostname.replace(/^www\./, '')
@@ -148,7 +149,7 @@ function MediaEmbed({ m, slug, index }: { m: EmbedMedia; slug: string; index: nu
             rel="noreferrer"
             className="group relative block overflow-hidden rounded-[calc(var(--radius-card)-8px)] bg-night"
             style={{ aspectRatio: ratio }}
-            aria-label={`Watch on ${label}`}
+            aria-label={t.project.watchOn(label)}
           >
             <EditableImage
               idKey={`embed:${slug}:${index}:poster`}
@@ -165,8 +166,8 @@ function MediaEmbed({ m, slug, index }: { m: EmbedMedia; slug: string; index: nu
             </span>
           </a>
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-2">
-            <p className="caps text-muted">Watch on {label}</p>
-            <Badge tone="outline">Online only</Badge>
+            <p className="caps text-muted">{t.project.watchOn(label)}</p>
+            <Badge tone="outline">{t.project.onlineOnly}</Badge>
           </div>
         </Card>
       </Reveal>
@@ -176,11 +177,11 @@ function MediaEmbed({ m, slug, index }: { m: EmbedMedia; slug: string; index: nu
     <Reveal>
       <Card className="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
         <div className="min-w-0">
-          <p className="caps text-muted">{m.unavailable ? 'Video' : label}</p>
-          <p className="mt-1 truncate text-[17px] font-medium tracking-[-0.02em]">{m.unavailable ? 'Watch this video on the online portfolio' : host}</p>
+          <p className="caps text-muted">{m.unavailable ? t.project.video : label}</p>
+          <p className="mt-1 truncate text-[17px] font-medium tracking-[-0.02em]">{m.unavailable ? t.project.watchOnline : host}</p>
         </div>
         <a href={m.url} target="_blank" rel="noreferrer" className={buttonClass('outline', 'sm')}>
-          {m.unavailable ? 'Open online' : `Open on ${label}`}
+          {m.unavailable ? t.project.openOnline : t.project.openOn(label)}
           <ExternalLink className="size-4" aria-hidden />
         </a>
       </Card>
@@ -202,12 +203,14 @@ function Module({ m, slug, index }: { m: Media; slug: string; index: number }) {
 
 export function Project() {
   const { slug } = useParams()
+  const t = useT()
   const index = PROJECTS.findIndex((p) => p.slug === slug)
   const project = getProject(slug)
-  useDocumentTitle(project?.title ?? 'Project not found')
-  if (!project) return <NotFound title="Project not found" body="That project does not exist in this copy. Have a look at the rest of the portfolio." to="/work" action="All projects" />
+  useDocumentTitle(project?.title ?? t.project.notFound)
+  if (!project) return <NotFound title={t.project.notFound} body={t.project.notFoundBody} to="/work" action={t.project.allProjects} />
   const next = PROJECTS[(index + 1) % PROJECTS.length]
   const stats = projectStats(project)
+  const categoryLabel = t.categories[project.category] ?? project.category
 
   return (
     <div className="grid gap-2 p-2">
@@ -215,29 +218,29 @@ export function Project() {
         <Nav />
         <Link to="/work" className="mt-8 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-muted hov:text-ink">
           <ArrowLeft className="size-4" aria-hidden />
-          All projects
+          {t.project.allProjects}
         </Link>
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="caps text-violet">{project.category}</p>
+            <p className="caps text-violet">{categoryLabel}</p>
             <h1 id="project-title" className="display mt-4 max-w-5xl text-[clamp(2.4rem,1rem+5vw,6rem)] leading-[0.9] text-balance">
               {project.title}
             </h1>
           </div>
           <dl className="grid grid-cols-3 gap-6 text-sm lg:grid-cols-1 lg:gap-3 lg:text-right">
             <div>
-              <dt className="caps text-muted">Year</dt>
+              <dt className="caps text-muted">{t.project.year}</dt>
               <dd className="mt-1 tabular-nums">{project.year || '—'}</dd>
             </div>
             <div>
-              <dt className="caps text-muted">Category</dt>
-              <dd className="mt-1">{project.category}</dd>
+              <dt className="caps text-muted">{t.project.category}</dt>
+              <dd className="mt-1">{categoryLabel}</dd>
             </div>
             <div>
-              <dt className="caps text-muted">Contents</dt>
+              <dt className="caps text-muted">{t.project.contents}</dt>
               <dd className="mt-1 flex flex-wrap gap-x-3 gap-y-1 lg:justify-end">
-                {stats.images > 0 && <span>{stats.images} images</span>}
-                {stats.videos > 0 && <span>{stats.videos} videos</span>}
+                {stats.images > 0 && <span>{t.project.images(stats.images)}</span>}
+                {stats.videos > 0 && <span>{t.project.videos(stats.videos)}</span>}
               </dd>
             </div>
           </dl>
@@ -251,10 +254,10 @@ export function Project() {
       {next && next.slug !== project.slug && (
         <Link to={`/work/${next.slug}`} className="group grid gap-6 rounded-[var(--radius-card)] bg-card p-2 sm:grid-cols-[1fr_1.1fr] sm:items-center">
           <div className="order-2 p-4 sm:order-1 sm:p-6">
-            <p className="caps text-muted">Next project</p>
+            <p className="caps text-muted">{t.project.next}</p>
             <p className="display mt-4 text-[clamp(2rem,1.3rem+2.4vw,4rem)] transition-colors group-hov:text-violet">{next.title}</p>
             <p className="mt-3 max-w-md text-muted">
-              {next.category} · {next.year}
+              {t.categories[next.category] ?? next.category} · {next.year}
             </p>
           </div>
           <div className="order-1 overflow-hidden rounded-[calc(var(--radius-card)-8px)] bg-soft sm:order-2">
@@ -275,7 +278,7 @@ export function Project() {
         </Link>
       )}
       <Card className="flex items-center justify-end p-5 sm:p-6">
-        <ArrowLink to="/contact">Get in touch</ArrowLink>
+        <ArrowLink to="/contact">{t.project.getInTouch}</ArrowLink>
       </Card>
     </div>
   )

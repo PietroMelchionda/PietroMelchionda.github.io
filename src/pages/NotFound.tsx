@@ -4,20 +4,13 @@ import { ArrowLink } from '../components/Bits'
 import { ButtonLink } from '../components/Button'
 import { Holo } from '../components/Holo'
 import { Nav } from '../components/Nav'
+import { useI18n } from '../i18n'
 import { useDocumentTitle } from '../lib/storage'
 
-export function NotFound({
-  title = 'Page not found',
-  body = 'The page you are looking for has moved, or the link has a typo. The rest of the portfolio is still here.',
-  to = '/',
-  action = 'Back to home',
-}: {
-  title?: string
-  body?: string
-  to?: string
-  action?: string
-}) {
-  useDocumentTitle(title)
+export function NotFound({ title, body, to = '/', action }: { title?: string; body?: string; to?: string; action?: string }) {
+  const { t } = useI18n()
+  const heading = title ?? t.notFound.title
+  useDocumentTitle(heading)
   return (
     <div className="p-2">
       <section aria-labelledby="nf-title" className="relative overflow-hidden rounded-[var(--radius-card)] bg-card px-5 pt-3 pb-8 sm:px-8">
@@ -31,15 +24,15 @@ export function NotFound({
               404
             </p>
             <h1 id="nf-title" className="display text-[clamp(2rem,1.4rem+2vw,3.4rem)]">
-              {title}
+              {heading}
             </h1>
-            <p className="max-w-md text-muted">{body}</p>
+            <p className="max-w-md text-muted">{body ?? t.notFound.body}</p>
             <div className="flex flex-wrap items-center justify-end gap-x-6 gap-y-3">
               <ArrowLink to="/work" tone="ink" size="sm">
-                See all projects
+                {t.notFound.seeAll}
               </ArrowLink>
               <ButtonLink to={to} variant="solid" iconRight={<ArrowRight className="size-4" />}>
-                {action}
+                {action ?? t.notFound.action}
               </ButtonLink>
             </div>
           </div>

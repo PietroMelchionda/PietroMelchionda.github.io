@@ -6,7 +6,8 @@ import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { Holo } from '../components/Holo'
 import { PageHero } from '../components/Nav'
-import { ABOUT_QUOTE, SITE } from '../data'
+import { SITE } from '../data'
+import { useT } from '../i18n'
 import { useDocumentTitle } from '../lib/storage'
 
 const SUBJECT_PREFIX = 'Portfolio_Github: '
@@ -14,6 +15,7 @@ const fieldClass =
   'round w-full rounded-[var(--radius-control)] border border-line-strong bg-card px-4 text-[15px] text-ink placeholder:text-muted transition-[border-color,box-shadow] focus:border-violet focus:shadow-[var(--shadow-focus)] focus:outline-none'
 
 function ContactForm() {
+  const t = useT()
   const [subject, setSubject] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -42,15 +44,15 @@ function ContactForm() {
     const cleanEmail = email.trim()
     const cleanMessage = message.trim()
     if (!cleanSubject) {
-      fail('Write a subject for your message.', false)
+      fail(t.contact.errSubject, false)
       return
     }
     if (cleanEmail && !/^\S+@\S+\.\S+$/.test(cleanEmail)) {
-      fail('Write a valid email address or leave the field empty.', false)
+      fail(t.contact.errEmail, false)
       return
     }
     if (!cleanMessage) {
-      fail('Write a message before sending.', false)
+      fail(t.contact.errMessage, false)
       return
     }
     setStatus('sending')
@@ -70,26 +72,26 @@ function ContactForm() {
       })
       const data = await res.json().catch(() => null)
       if (!res.ok || data?.success !== true) {
-        throw new Error(typeof data?.message === 'string' && data.message ? data.message : 'The message could not be sent.')
+        throw new Error(typeof data?.message === 'string' && data.message ? data.message : t.contact.errSend)
       }
       setStatus('sent')
       setSubject('')
       setEmail('')
       setMessage('')
     } catch (err) {
-      fail(err instanceof Error && err.message ? err.message : 'The message could not be sent.', true)
+      fail(err instanceof Error && err.message ? err.message : t.contact.errSend, true)
     }
   }
 
   return (
     <Card as="section" aria-labelledby="contact-form-title" className="grid gap-5 p-6 sm:p-8">
       <p id="contact-form-title" className="caps text-muted">
-        Send a message
+        {t.contact.formTitle}
       </p>
       <form onSubmit={onSubmit} noValidate className="grid gap-4">
         <div className="grid gap-2">
           <label htmlFor="contact-subject" className="text-sm font-medium">
-            Subject
+            {t.contact.subject}
           </label>
           <input
             id="contact-subject"
@@ -102,13 +104,13 @@ function ContactForm() {
               setSubject(e.target.value)
               clearStatus()
             }}
-            placeholder="What is it about?"
+            placeholder={t.contact.subjectPlaceholder}
             className={`${fieldClass} h-12`}
           />
         </div>
         <div className="grid gap-2">
           <label htmlFor="contact-email" className="text-sm font-medium">
-            Your email <span className="font-normal text-muted">(optional)</span>
+            {t.contact.emailLabel} <span className="font-normal text-muted">{t.contact.optional}</span>
           </label>
           <input
             id="contact-email"
@@ -120,13 +122,13 @@ function ContactForm() {
               setEmail(e.target.value)
               clearStatus()
             }}
-            placeholder="name@example.com"
+            placeholder={t.contact.emailPlaceholder}
             className={`${fieldClass} h-12`}
           />
         </div>
         <div className="grid gap-2">
           <label htmlFor="contact-message" className="text-sm font-medium">
-            Message
+            {t.contact.message}
           </label>
           <textarea
             id="contact-message"
@@ -139,7 +141,7 @@ function ContactForm() {
               setMessage(e.target.value)
               clearStatus()
             }}
-            placeholder="Write your message here."
+            placeholder={t.contact.messagePlaceholder}
             className={`${fieldClass} min-h-32 resize-y py-3 leading-relaxed`}
           />
         </div>
@@ -155,12 +157,12 @@ function ContactForm() {
         />
         <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" variant="violet" size="md" loading={status === 'sending'} iconRight={<Send className="size-4" aria-hidden />}>
-            Send message
+            {t.contact.send}
           </Button>
         </div>
         {status === 'sent' && (
           <p role="status" className="rounded-[var(--radius-xs)] bg-success/10 px-3 py-2 text-sm text-success">
-            Thanks! Your message has been sent. I will reply as soon as possible.
+            {t.contact.sent}
           </p>
         )}
         {status === 'error' && (
@@ -168,7 +170,7 @@ function ContactForm() {
             {error}
             {showFallback && (
               <>
-                {' '}Please try again or write to{' '}
+                {' '}{t.contact.tryAgain}{' '}
                 <a href={`mailto:${SITE.email}`} className="underline underline-offset-2">
                   {SITE.email}
                 </a>
@@ -183,20 +185,21 @@ function ContactForm() {
 }
 
 export function Contact() {
-  useDocumentTitle('Contact')
+  const t = useT()
+  useDocumentTitle(t.contact.docTitle)
   return (
     <div className="grid gap-2 p-2">
       <PageHero
-        title={['Get in', 'touch']}
-        eyebrow="Contact"
-        intro="Write an email for collaborations, commissions or questions."
+        title={t.contact.title}
+        eyebrow={t.contact.eyebrow}
+        intro={t.contact.intro}
         art={<Holo kind="cloud" motion />}
       />
       <div className="grid gap-2 lg:grid-cols-[1fr_1.35fr] lg:items-start">
         <div className="grid gap-2">
           <Card tone="night" className="grid gap-8 p-6 sm:p-8">
             <div>
-              <p className="caps text-night-muted">Email</p>
+              <p className="caps text-night-muted">{t.contact.email}</p>
               <a
                 href={`mailto:${SITE.email}`}
                 className="mt-2 inline-flex min-h-10 items-center text-[clamp(1.2rem,1rem+0.9vw,1.9rem)] tracking-[-0.03em] break-all text-white hov:text-violet-light"
@@ -205,7 +208,7 @@ export function Contact() {
               </a>
             </div>
             <div>
-              <p className="caps mb-3 text-night-muted">Follow</p>
+              <p className="caps mb-3 text-night-muted">{t.contact.follow}</p>
               <ul className="flex flex-wrap gap-x-6">
                 {SITE.socials.map((s) => (
                   <li key={s.label}>
@@ -218,20 +221,20 @@ export function Contact() {
             </div>
           </Card>
           <Card className="flex items-center justify-between gap-4 p-5 sm:p-6">
-            <p className="max-w-[16rem] text-[15px] text-muted">Look through the projects while you are here.</p>
+            <p className="max-w-[16rem] text-[15px] text-muted">{t.contact.projectsNote}</p>
             <ArrowLink to="/work" tone="ink" size="sm" className="shrink-0 whitespace-nowrap">
-              All projects
+              {t.contact.allProjects}
             </ArrowLink>
           </Card>
         </div>
         <ContactForm />
       </div>
       <Card as="figure" tone="violet" className="p-6 sm:p-8">
-        <p className="caps mb-4 text-white/75">About</p>
-        <blockquote className="text-[clamp(1.05rem,0.95rem+0.35vw,1.2rem)] leading-[1.6] tracking-[-0.01em] text-pretty">“{ABOUT_QUOTE.text}”</blockquote>
+        <p className="caps mb-4 text-white/75">{t.contact.about}</p>
+        <blockquote className="text-[clamp(1.05rem,0.95rem+0.35vw,1.2rem)] leading-[1.6] tracking-[-0.01em] text-pretty">“{t.about.text}”</blockquote>
         <figcaption className="mt-6">
-          <span className="inline font-medium">{ABOUT_QUOTE.name}</span>{' '}
-          <span className="text-sm text-white/80">{ABOUT_QUOTE.role}</span>
+          <span className="inline font-medium">{t.about.name}</span>{' '}
+          <span className="text-sm text-white/80">{t.about.role}</span>
         </figcaption>
       </Card>
     </div>
