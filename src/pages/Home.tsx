@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { ArrowLink, Reveal, Stat, Title } from '../components/Bits'
 import { buttonClass, ButtonLink } from '../components/Button'
 import { Card } from '../components/Card'
+import { HeroLines } from '../components/HeroLines'
 import { Holo } from '../components/Holo'
 import { Nav } from '../components/Nav'
 import { ProjectCard } from '../components/ProjectCard'
@@ -53,11 +54,12 @@ function Hero() {
       <Nav />
       <div className="relative flex flex-1 flex-col lg:grid lg:h-[clamp(460px,calc(100svh-420px),660px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr_auto_auto_auto] lg:gap-y-[clamp(0.9rem,2.2svh,1.6rem)]">
         {/* The chrome knot, with the services scattered around it */}
-        <div className="relative order-3 mx-auto mt-6 mb-16 w-[min(60vw,300px)] sm:mb-12 sm:w-[min(52vw,420px)] lg:absolute lg:top-0 lg:left-[9%] lg:m-0 lg:w-[min(39vw,calc((100svh-420px)*0.85),520px)]">
-          <motion.div initial={{ opacity: 0, scale: 0.9, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.4, ease: EASE }}>
+        <div data-hero-knot className="relative order-3 mx-auto mt-6 mb-16 w-[min(60vw,300px)] sm:mb-12 sm:w-[min(52vw,420px)] lg:absolute lg:top-0 lg:left-[9%] lg:m-0 lg:w-[min(39vw,calc((100svh-420px)*0.85),520px)]">
+          <HeroLines />
+          <motion.div initial={{ opacity: 0, scale: 0.9, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.4, ease: EASE }} className="relative z-10">
             <Holo kind="knot" motion priority />
           </motion.div>
-          <ul aria-label={t.home.tagsLabel} className="caps absolute inset-0 text-[10px] sm:text-[11px] lg:text-xs">
+          <ul data-hero-tags aria-label={t.home.tagsLabel} className="caps absolute inset-0 z-20 text-[10px] sm:text-[11px] lg:text-xs">
             {SIDE_TAGS.map(({ key, place }) => (
               <li key={key} className={cx('absolute w-max max-w-[4rem] sm:max-w-[5.5rem] xl:max-w-[7rem]', place)}>
                 {t.home.tags[key]}
@@ -94,7 +96,9 @@ function Hero() {
               </span>
             ))}
           </h1>
-          <p className="caps relative z-10 text-right text-muted lg:col-start-2 lg:row-start-4 lg:justify-self-end">{t.home.role}</p>
+          <p data-hero-role className="caps relative z-10 text-right text-[clamp(1.2rem,1rem+0.6vw,1.5rem)] leading-[1.08] text-muted lg:col-start-2 lg:row-start-4 lg:justify-self-end lg:text-[1.5rem]">
+            {t.home.role}
+          </p>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
