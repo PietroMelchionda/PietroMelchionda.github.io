@@ -223,17 +223,17 @@ export function Contact() {
               All projects
             </ArrowLink>
           </Card>
-          <Card as="figure" tone="violet" className="p-6 sm:p-8">
-            <p className="caps mb-6 text-white/75">About</p>
-            <blockquote className="text-[clamp(1.05rem,0.95rem+0.35vw,1.2rem)] leading-[1.6] tracking-[-0.01em] text-pretty">“{ABOUT_QUOTE.text}”</blockquote>
-            <figcaption className="mt-8">
-              <span className="block font-medium">{ABOUT_QUOTE.name}</span>
-              <span className="block text-sm text-white/80">{ABOUT_QUOTE.role}</span>
-            </figcaption>
-          </Card>
         </div>
         <ContactForm />
       </div>
+      <Card as="figure" tone="violet" className="p-6 sm:p-8">
+        <p className="caps mb-4 text-white/75">About</p>
+        <blockquote className="text-[clamp(1.05rem,0.95rem+0.35vw,1.2rem)] leading-[1.6] tracking-[-0.01em] text-pretty">“{ABOUT_QUOTE.text}”</blockquote>
+        <figcaption className="mt-6">
+          <span className="inline font-medium">{ABOUT_QUOTE.name}</span>{' '}
+          <span className="text-sm text-white/80">{ABOUT_QUOTE.role}</span>
+        </figcaption>
+      </Card>
     </div>
   )
 }
