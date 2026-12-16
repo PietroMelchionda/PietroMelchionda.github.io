@@ -1,0 +1,2989 @@
+{
+ "source": "https://pietromel.myportfolio.com",
+ "generatedAt": "2026-12-16T13:32:36.068Z",
+ "categories": [
+  "Projects",
+  "3D",
+  "Graphic Design"
+ ],
+ "projects": [
+  {
+   "slug": "ue-master-unreal-engine-5-valarmorghulis",
+   "title": "Unreal Engine - Valar Morghulis",
+   "category": "Projects",
+   "year": 2026,
+   "cover": "/media/cover/ue-master-unreal-engine-5-valarmorghulis.jpg",
+   "modules": [
+    {
+     "type": "embed",
+     "provider": "youtube",
+     "id": "9jsurStS-vU",
+     "url": "https://www.youtube.com/watch?v=9jsurStS-vU",
+     "embedUrl": "https://www.youtube.com/embed/9jsurStS-vU?si=hEUubFQZ2BoLpxec",
+     "aspect": 56.19,
+     "poster": "/media/poster/yt_9jsurStS-vU.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/01.webp",
+       "width": 1920,
+       "height": 1279
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/02.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/03.webp",
+       "width": 1920,
+       "height": 1279
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/04.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/05.webp",
+       "width": 1920,
+       "height": 1279
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/06.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/07.webp",
+       "width": 1920,
+       "height": 1279
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/08.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/09.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/10.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/11.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/12.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/13.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/14.webp",
+       "width": 1920,
+       "height": 1279
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/15.webp",
+       "width": 1920,
+       "height": 2880
+      },
+      {
+       "src": "/media/img/ue-master-unreal-engine-5-valarmorghulis/16.webp",
+       "width": 1920,
+       "height": 2880
+      }
+     ]
+    },
+    {
+     "type": "embed",
+     "provider": "link",
+     "url": "https://www.credential.net/6354aed7-97c2-4f10-963a-5df6a8541fdd#acc.0TVMWY8j",
+     "embedUrl": "https://www.credential.net/6354aed7-97c2-4f10-963a-5df6a8541fdd#acc.0TVMWY8j",
+     "aspect": 56.25,
+     "poster": null,
+     "thumbnail": null
+    }
+   ]
+  },
+  {
+   "slug": "domo-360",
+   "title": "DOME 360° - NewMedia Events",
+   "category": "Projects",
+   "year": 2025,
+   "cover": "/media/cover/domo-360.webp",
+   "modules": [
+    {
+     "type": "video",
+     "src": "/media/video/44ywc64MVPe.mp4",
+     "poster": "/media/poster/44ywc64MVPe.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 46,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/FcA_X75noo-.mp4",
+     "poster": "/media/poster/FcA_X75noo-.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 81,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/RzvYZA585jc.mp4",
+     "poster": "/media/poster/RzvYZA585jc.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 81,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/JDDGcCm_kFP.mp4",
+     "poster": "/media/poster/JDDGcCm_kFP.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 90,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Fz2LmB9W6YH.mp4",
+     "poster": "/media/poster/Fz2LmB9W6YH.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 95,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/9RZoT6xvLPC.mp4",
+     "poster": "/media/poster/9RZoT6xvLPC.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 110,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/KipWs6_ZKkI.mp4",
+     "poster": "/media/poster/KipWs6_ZKkI.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 119,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/domo-360/01.jpg",
+       "width": 1920,
+       "height": 1528
+      },
+      {
+       "src": "/media/img/domo-360/02.jpg",
+       "width": 1804,
+       "height": 2048
+      },
+      {
+       "src": "/media/img/domo-360/03.jpg",
+       "width": 1920,
+       "height": 1440
+      }
+     ]
+    },
+    {
+     "type": "video",
+     "src": "/media/video/A9cgnDkpNoz.mp4",
+     "poster": "/media/poster/A9cgnDkpNoz.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 122,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/EU8YKcLhvVn.mp4",
+     "poster": "/media/poster/EU8YKcLhvVn.jpg",
+     "width": 2048,
+     "height": 2048,
+     "duration": 12,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/CgwxQAZcd_M.mp4",
+     "poster": "/media/poster/CgwxQAZcd_M.jpg",
+     "width": 3100,
+     "height": 3100,
+     "duration": 10,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/NesRcr85kH9.mp4",
+     "poster": "/media/poster/NesRcr85kH9.jpg",
+     "width": 2048,
+     "height": 2048,
+     "duration": 8,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/FRubJWuNMTT.mp4",
+     "poster": "/media/poster/FRubJWuNMTT.jpg",
+     "width": 2048,
+     "height": 2048,
+     "duration": 11,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Rec4TLGX9j-.mp4",
+     "poster": "/media/poster/Rec4TLGX9j-.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 99,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/M5r9UcZwQLD.mp4",
+     "poster": "/media/poster/M5r9UcZwQLD.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 30,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/8t6GbFWPRDL.mp4",
+     "poster": "/media/poster/8t6GbFWPRDL.jpg",
+     "width": 4096,
+     "height": 4096,
+     "duration": 20,
+     "aspect": 100,
+     "maxWidth": 1080
+    }
+   ]
+  },
+  {
+   "slug": "mirror-box-newmedia-events",
+   "title": "MIRROR BOX - NewMedia Events",
+   "category": "Projects",
+   "year": 2025,
+   "cover": "/media/cover/mirror-box-newmedia-events.jpg",
+   "modules": [
+    {
+     "type": "embed",
+     "provider": "instagram",
+     "id": "C1UrS2_oIQP",
+     "url": "https://www.instagram.com/p/C1UrS2_oIQP/",
+     "embedUrl": "https://www.instagram.com/p/C1UrS2_oIQP/embed",
+     "aspect": 125,
+     "poster": null,
+     "thumbnail": null
+    },
+    {
+     "type": "video",
+     "src": "/media/video/4JA89f9DSCe.mp4",
+     "poster": "/media/poster/4JA89f9DSCe.jpg",
+     "width": 480,
+     "height": 848,
+     "duration": 8,
+     "aspect": 176.67,
+     "maxWidth": 360
+    },
+    {
+     "type": "video",
+     "src": "/media/video/9Fy8-c7ordX.mp4",
+     "poster": "/media/poster/9Fy8-c7ordX.jpg",
+     "width": 1440,
+     "height": 1620,
+     "duration": 13,
+     "aspect": 112.5,
+     "maxWidth": 720
+    },
+    {
+     "type": "video",
+     "src": "/media/video/EG6aCs4FyYL.mp4",
+     "poster": "/media/poster/EG6aCs4FyYL.jpg",
+     "width": 1440,
+     "height": 1620,
+     "duration": 16,
+     "aspect": 112.5,
+     "maxWidth": 720
+    },
+    {
+     "type": "video",
+     "src": "/media/video/G8ZF7NCXjvs.mp4",
+     "poster": "/media/poster/G8ZF7NCXjvs.jpg",
+     "width": 1440,
+     "height": 1620,
+     "duration": 29,
+     "aspect": 112.5,
+     "maxWidth": 720
+    },
+    {
+     "type": "video",
+     "src": "/media/video/3e5zGWwUKEn.mp4",
+     "poster": "/media/poster/3e5zGWwUKEn.jpg",
+     "width": 2100,
+     "height": 2100,
+     "duration": 4,
+     "aspect": 100,
+     "maxWidth": 1080
+    }
+   ]
+  },
+  {
+   "slug": "best-choice-video-editing",
+   "title": "BEST CHOISE - Video Editing",
+   "category": "Projects",
+   "year": 2026,
+   "cover": "/media/cover/best-choice-video-editing.jpg",
+   "modules": [
+    {
+     "type": "video",
+     "src": "/media/video/2-T2bA5Sicy.mp4",
+     "poster": "/media/poster/2-T2bA5Sicy.jpg",
+     "width": 384,
+     "height": 768,
+     "duration": 48,
+     "aspect": 200,
+     "maxWidth": 320
+    },
+    {
+     "type": "video",
+     "src": "/media/video/FFVescMZfZX.mp4",
+     "poster": "/media/poster/FFVescMZfZX.jpg",
+     "width": 384,
+     "height": 768,
+     "duration": 43,
+     "aspect": 200,
+     "maxWidth": 320
+    },
+    {
+     "type": "video",
+     "src": "/media/video/JkE5JBdbRsX.mp4",
+     "poster": "/media/poster/JkE5JBdbRsX.jpg",
+     "width": 384,
+     "height": 768,
+     "duration": 35,
+     "aspect": 200,
+     "maxWidth": 320
+    }
+   ]
+  },
+  {
+   "slug": "zyn-banners",
+   "title": "ZYN - Video Banners",
+   "category": "Projects",
+   "year": 2026,
+   "cover": "/media/cover/zyn-banners.webp",
+   "modules": [
+    {
+     "type": "video",
+     "src": "/media/video/KWphx8avwIa.mp4",
+     "poster": "/media/poster/KWphx8avwIa.jpg",
+     "width": 1032,
+     "height": 172,
+     "duration": 40,
+     "aspect": 16.67,
+     "maxWidth": 1032
+    },
+    {
+     "type": "video",
+     "src": "/media/video/RL7j2FeqGdf.mp4",
+     "poster": "/media/poster/RL7j2FeqGdf.jpg",
+     "width": 1032,
+     "height": 172,
+     "duration": 40,
+     "aspect": 16.67,
+     "maxWidth": 1032
+    },
+    {
+     "type": "video",
+     "src": "/media/video/6DWzMsRt2fu.mp4",
+     "poster": "/media/poster/6DWzMsRt2fu.jpg",
+     "width": 1032,
+     "height": 172,
+     "duration": 40,
+     "aspect": 16.67,
+     "maxWidth": 1032
+    },
+    {
+     "type": "video",
+     "src": "/media/video/DSrCN3tABY5.mp4",
+     "poster": "/media/poster/DSrCN3tABY5.jpg",
+     "width": 1032,
+     "height": 172,
+     "duration": 40,
+     "aspect": 16.67,
+     "maxWidth": 1032
+    }
+   ]
+  },
+  {
+   "slug": "san-quirce-gonzalo-borondo",
+   "title": "SAN QUIRCE - Gonzalo Borondo",
+   "category": "Projects",
+   "year": 2025,
+   "cover": "/media/cover/san-quirce-gonzalo-borondo.webp",
+   "modules": [
+    {
+     "type": "embed",
+     "provider": "instagram",
+     "id": "CtJCJ1_gnL7",
+     "url": "https://www.instagram.com/reel/CtJCJ1_gnL7/",
+     "embedUrl": "https://www.instagram.com/reel/CtJCJ1_gnL7/embed",
+     "aspect": 120,
+     "poster": null,
+     "thumbnail": null
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Apdi_g78sQ_.mp4",
+     "poster": "/media/poster/Apdi_g78sQ_.jpg",
+     "width": 1280,
+     "height": 2000,
+     "duration": 161,
+     "aspect": 156.3,
+     "maxWidth": 1080
+    }
+   ]
+  },
+  {
+   "slug": "settimo-giorno",
+   "title": "SETTIMO GIORNO - Gonzalo Borondo",
+   "category": "Projects",
+   "year": 2023,
+   "cover": "/media/cover/settimo-giorno.jpg",
+   "modules": [
+    {
+     "type": "embed",
+     "provider": "youtube",
+     "id": "CzQ0yO95Lzw",
+     "url": "https://www.youtube.com/watch?v=CzQ0yO95Lzw",
+     "embedUrl": "https://www.youtube.com/embed/CzQ0yO95Lzw",
+     "aspect": 56.25,
+     "poster": "/media/poster/yt_CzQ0yO95Lzw.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/settimo-giorno/01.jpg",
+       "width": 1440,
+       "height": 1440
+      },
+      {
+       "src": "/media/img/settimo-giorno/02.jpg",
+       "width": 1440,
+       "height": 1440
+      },
+      {
+       "src": "/media/img/settimo-giorno/03.jpg",
+       "width": 1440,
+       "height": 1440
+      },
+      {
+       "src": "/media/img/settimo-giorno/04.jpg",
+       "width": 1440,
+       "height": 1440
+      },
+      {
+       "src": "/media/img/settimo-giorno/05.jpg",
+       "width": 1440,
+       "height": 1440
+      },
+      {
+       "src": "/media/img/settimo-giorno/06.jpg",
+       "width": 1440,
+       "height": 1440
+      },
+      {
+       "src": "/media/img/settimo-giorno/07.jpg",
+       "width": 1440,
+       "height": 1440
+      }
+     ]
+    },
+    {
+     "type": "video",
+     "src": "/media/video/McYahT-5uxe.mp4",
+     "poster": "/media/poster/McYahT-5uxe.jpg",
+     "width": 1200,
+     "height": 1200,
+     "duration": 161,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/RENFo6BtC_I.mp4",
+     "poster": "/media/poster/RENFo6BtC_I.jpg",
+     "width": 750,
+     "height": 754,
+     "duration": 34,
+     "aspect": 100.56,
+     "maxWidth": 360
+    },
+    {
+     "type": "video",
+     "src": "/media/video/PHGATcLY6Up.mp4",
+     "poster": "/media/poster/PHGATcLY6Up.jpg",
+     "width": 1200,
+     "height": 1200,
+     "duration": 120,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/RrP639IkGrr.mp4",
+     "poster": "/media/poster/RrP639IkGrr.jpg",
+     "width": 750,
+     "height": 746,
+     "duration": 36,
+     "aspect": 99.45,
+     "maxWidth": 724
+    },
+    {
+     "type": "video",
+     "src": "/media/video/2heynKAcyrT.mp4",
+     "poster": "/media/poster/2heynKAcyrT.jpg",
+     "width": 1200,
+     "height": 1200,
+     "duration": 246,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/CSFRF6H9v5a.mp4",
+     "poster": "/media/poster/CSFRF6H9v5a.jpg",
+     "width": 750,
+     "height": 744,
+     "duration": 31,
+     "aspect": 99.17,
+     "maxWidth": 726
+    },
+    {
+     "type": "video",
+     "src": "/media/video/RYeoMp8nfTi.mp4",
+     "poster": "/media/poster/RYeoMp8nfTi.jpg",
+     "width": 1200,
+     "height": 1200,
+     "duration": 162,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/WA2DnQYeMke.mp4",
+     "poster": "/media/poster/WA2DnQYeMke.jpg",
+     "width": 750,
+     "height": 746,
+     "duration": 35,
+     "aspect": 99.45,
+     "maxWidth": 724
+    },
+    {
+     "type": "video",
+     "src": "/media/video/AmnfV-vZWCf.mp4",
+     "poster": "/media/poster/AmnfV-vZWCf.jpg",
+     "width": 1200,
+     "height": 1200,
+     "duration": 118,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/27KFAsnxo5Z.mp4",
+     "poster": "/media/poster/27KFAsnxo5Z.jpg",
+     "width": 750,
+     "height": 742,
+     "duration": 32,
+     "aspect": 98.9,
+     "maxWidth": 728
+    },
+    {
+     "type": "video",
+     "src": "/media/video/TUD32VGxFGS.mp4",
+     "poster": "/media/poster/TUD32VGxFGS.jpg",
+     "width": 1200,
+     "height": 1200,
+     "duration": 116,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/SxkwkRhLJUi.mp4",
+     "poster": "/media/poster/SxkwkRhLJUi.jpg",
+     "width": 750,
+     "height": 746,
+     "duration": 30,
+     "aspect": 99.45,
+     "maxWidth": 724
+    },
+    {
+     "type": "video",
+     "src": "/media/video/MGkGaCPFQXx.mp4",
+     "poster": "/media/poster/MGkGaCPFQXx.jpg",
+     "width": 768,
+     "height": 768,
+     "duration": 181,
+     "aspect": 100,
+     "maxWidth": 720
+    },
+    {
+     "type": "video",
+     "src": "/media/video/2Qog7oPidqe.mp4",
+     "poster": "/media/poster/2Qog7oPidqe.jpg",
+     "width": 750,
+     "height": 938,
+     "duration": 15,
+     "aspect": 125,
+     "maxWidth": 360
+    }
+   ]
+  },
+  {
+   "slug": "tiktok-model-sara-fructuoso",
+   "title": "RRSS Model - Sara Fructuoso",
+   "category": "Projects",
+   "year": 2025,
+   "cover": "/media/cover/tiktok-model-sara-fructuoso.webp",
+   "modules": [
+    {
+     "type": "video",
+     "src": "/media/video/6NH_ZxBiKmV.mp4",
+     "poster": "/media/poster/6NH_ZxBiKmV.jpg",
+     "width": 2154,
+     "height": 2304,
+     "duration": 9,
+     "aspect": 107.04,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/QfKFXoKIID5.mp4",
+     "poster": "/media/poster/QfKFXoKIID5.jpg",
+     "width": 2154,
+     "height": 2304,
+     "duration": 13,
+     "aspect": 107.04,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/3J247NnPgHT.mp4",
+     "poster": "/media/poster/3J247NnPgHT.jpg",
+     "width": 2154,
+     "height": 2304,
+     "duration": 13,
+     "aspect": 107.04,
+     "maxWidth": 1080
+    }
+   ]
+  },
+  {
+   "slug": "silver-affect",
+   "title": "SILVER AFFECT",
+   "category": "Projects",
+   "year": 2022,
+   "cover": "/media/cover/silver-affect.jpg",
+   "modules": [
+    {
+     "type": "text",
+     "text": "SILVER AFFECT\nlaunch video"
+    },
+    {
+     "type": "video",
+     "src": "/media/video/DcKbgfdgeVf.mp4",
+     "poster": "/media/poster/DcKbgfdgeVf.jpg",
+     "width": 3840,
+     "height": 2160,
+     "duration": 61,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "text",
+     "text": "silveraffect.com"
+    },
+    {
+     "type": "video",
+     "src": "/media/video/ABCz2s8IUQs.mp4",
+     "poster": "/media/poster/ABCz2s8IUQs.jpg",
+     "width": 3840,
+     "height": 2160,
+     "duration": 7,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/QkciIwm2CzL.mp4",
+     "poster": "/media/poster/QkciIwm2CzL.jpg",
+     "width": 3840,
+     "height": 2160,
+     "duration": 7,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    }
+   ]
+  },
+  {
+   "slug": "samsung",
+   "title": "SAMSUNG",
+   "category": "Projects",
+   "year": 2022,
+   "cover": "/media/cover/samsung.jpg",
+   "modules": [
+    {
+     "type": "text",
+     "text": "SAMSUNG - Ana Mena"
+    },
+    {
+     "type": "image",
+     "src": "/media/img/samsung/01.jpg",
+     "width": 1920,
+     "height": 2410
+    },
+    {
+     "type": "image",
+     "src": "/media/img/samsung/02.jpg",
+     "width": 1920,
+     "height": 1558
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/samsung/03.jpg",
+       "width": 3840,
+       "height": 4800
+      },
+      {
+       "src": "/media/img/samsung/04.jpg",
+       "width": 3840,
+       "height": 5017
+      },
+      {
+       "src": "/media/img/samsung/05.jpg",
+       "width": 1920,
+       "height": 2454
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "More to come...."
+    }
+   ]
+  },
+  {
+   "slug": "sitta-clothes",
+   "title": "SITTA",
+   "category": "Projects",
+   "year": 2022,
+   "cover": "/media/cover/sitta-clothes.jpg",
+   "modules": [
+    {
+     "type": "text",
+     "text": "SITTA Clothes"
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "732991375",
+     "url": "https://vimeo.com/732991375",
+     "embedUrl": "https://player.vimeo.com/video/732991375?h=81146bc85b",
+     "aspect": 177.66,
+     "poster": "/media/poster/vimeo_732991375.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "image",
+     "src": "/media/img/sitta-clothes/01.jpg",
+     "width": 1920,
+     "height": 1088
+    },
+    {
+     "type": "image",
+     "src": "/media/img/sitta-clothes/02.jpg",
+     "width": 1920,
+     "height": 2688
+    },
+    {
+     "type": "image",
+     "src": "/media/img/sitta-clothes/03.jpg",
+     "width": 1920,
+     "height": 2688
+    },
+    {
+     "type": "image",
+     "src": "/media/img/sitta-clothes/04.jpg",
+     "width": 1920,
+     "height": 2688
+    }
+   ]
+  },
+  {
+   "slug": "m-e-r-c-u-r-i-o",
+   "title": "MERCURIO",
+   "category": "Projects",
+   "year": 2022,
+   "cover": "/media/cover/m-e-r-c-u-r-i-o.jpg",
+   "modules": [
+    {
+     "type": "text",
+     "text": "M E R C U R I O"
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/01.jpg",
+     "width": 1920,
+     "height": 2394
+    },
+    {
+     "type": "text",
+     "text": "exclusive for\nPap Magazine\n-\nPhotographer @leire.cavia /assisted by @danigomezfoto\nVisual Artist (ME) @pietro.melchionda\nStylist @stylistbymendi\nMakeup @jehosuavogele /assisted by @mariamorenomkp\nHair @yolbecool\nStarring @itskoroleva\nSound @aalik_light"
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "664277243",
+     "url": "https://vimeo.com/664277243",
+     "embedUrl": "https://player.vimeo.com/video/664277243?h=9fc0085dee",
+     "aspect": 125,
+     "poster": "/media/poster/vimeo_664277243.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/02.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/03.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/04.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/05.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/06.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/07.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/08.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/09.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/10.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/11.jpg",
+       "width": 750,
+       "height": 936
+      },
+      {
+       "src": "/media/img/m-e-r-c-u-r-i-o/12.jpg",
+       "width": 750,
+       "height": 936
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/13.jpg",
+     "width": 1920,
+     "height": 2880
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/14.jpg",
+     "width": 1920,
+     "height": 1536
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/15.jpg",
+     "width": 1920,
+     "height": 2400
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/16.jpg",
+     "width": 1920,
+     "height": 2400
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/17.jpg",
+     "width": 1920,
+     "height": 2400
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/18.jpg",
+     "width": 1920,
+     "height": 2400
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/19.jpg",
+     "width": 1920,
+     "height": 2400
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/20.jpg",
+     "width": 1920,
+     "height": 2400
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/21.jpg",
+     "width": 1920,
+     "height": 2400
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/22.jpg",
+     "width": 1920,
+     "height": 2400
+    },
+    {
+     "type": "image",
+     "src": "/media/img/m-e-r-c-u-r-i-o/23.jpg",
+     "width": 1920,
+     "height": 2400
+    }
+   ]
+  },
+  {
+   "slug": "dhafer-youseff",
+   "title": "DHAFER YOUSEFF",
+   "category": "Projects",
+   "year": 2023,
+   "cover": "/media/cover/dhafer-youseff.jpg",
+   "modules": [
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/dhafer-youseff/01.jpg",
+       "width": 1920,
+       "height": 1942
+      },
+      {
+       "src": "/media/img/dhafer-youseff/02.jpg",
+       "width": 1920,
+       "height": 1942
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/media/img/dhafer-youseff/03.jpg",
+     "width": 1920,
+     "height": 1894
+    }
+   ]
+  },
+  {
+   "slug": "xoris-triptych",
+   "title": "ΧΩΡΙΣ Triptych",
+   "category": "Projects",
+   "year": 2018,
+   "cover": "/media/cover/xoris-triptych.jpg",
+   "modules": [
+    {
+     "type": "image",
+     "src": "/media/img/xoris-triptych/01.jpg",
+     "width": 1920,
+     "height": 1491
+    },
+    {
+     "type": "text",
+     "text": "ΧΩΡΙΣ ΤΙΤΛΟΣ\n(Titleless)"
+    },
+    {
+     "type": "image",
+     "src": "/media/img/xoris-triptych/02.jpg",
+     "width": 1920,
+     "height": 2467
+    },
+    {
+     "type": "text",
+     "text": "ΧΩΡΙΣ ΤΈΛΟΣ\n(Endless)"
+    },
+    {
+     "type": "image",
+     "src": "/media/img/xoris-triptych/03.jpg",
+     "width": 1920,
+     "height": 1491
+    },
+    {
+     "type": "text",
+     "text": "ΧΩΡΙΣ KAIPOΣ\n(Timeless)"
+    }
+   ]
+  },
+  {
+   "slug": "apocalitch-3017-gifs",
+   "title": "Apocalitch 3017",
+   "category": "Projects",
+   "year": 2017,
+   "cover": "/media/cover/apocalitch-3017-gifs.jpg",
+   "modules": [
+    {
+     "type": "image",
+     "src": "/media/img/apocalitch-3017-gifs/01.gif",
+     "width": 1920,
+     "height": 1946
+    },
+    {
+     "type": "image",
+     "src": "/media/img/apocalitch-3017-gifs/02.gif",
+     "width": 1920,
+     "height": 1920
+    },
+    {
+     "type": "image",
+     "src": "/media/img/apocalitch-3017-gifs/03.gif",
+     "width": 1920,
+     "height": 1440
+    },
+    {
+     "type": "image",
+     "src": "/media/img/apocalitch-3017-gifs/04.gif",
+     "width": 1920,
+     "height": 1440
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/apocalitch-3017-gifs/05.gif",
+       "width": 640,
+       "height": 473
+      }
+     ]
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/apocalitch-3017-gifs/06.gif",
+       "width": 600,
+       "height": 362
+      }
+     ]
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/apocalitch-3017-gifs/07.gif",
+       "width": 640,
+       "height": 480
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/media/img/apocalitch-3017-gifs/08.gif",
+     "width": 1920,
+     "height": 1440
+    }
+   ]
+  },
+  {
+   "slug": "human-path",
+   "title": "Human Path",
+   "category": "Projects",
+   "year": 2015,
+   "cover": "/media/cover/human-path.jpg",
+   "modules": [
+    {
+     "type": "text",
+     "text": "HUMAN PATH\nby Pietro Melchionda"
+    },
+    {
+     "type": "text",
+     "text": "Il quadro, creato con la tecnica del collage digitale, rappresenta la vita e il percorso effettuato dall'uomo nella sua storia; il tutto è fondato su una linea temporale che parte da sinistra e si evolve verso destra.\nVolutamente in uno spazio chiuso, l'ambiente più rappresentativo è quello sacro, una chiesa, la quale verrà usata come simbolo e assioma per le fondamenta dell'uomo."
+    },
+    {
+     "type": "image",
+     "src": "/media/img/human-path/01.jpg",
+     "width": 1920,
+     "height": 2374
+    },
+    {
+     "type": "text",
+     "text": "La storia inizia dunque con adamo ed eva, in cima, che colgono una mela, facendo partire il tempo e le nascite.\nI due sfondi che affiancano queste figure rappresentano l'uno la moltiplicazione cellulare naturale, l'altro un ambiente controllato, artificiale e contronaturale."
+    },
+    {
+     "type": "image",
+     "src": "/media/img/human-path/02.jpg",
+     "width": 1920,
+     "height": 1392
+    },
+    {
+     "type": "text",
+     "text": "Al centro spicca il trittico compositivo dell'essere umano, ossa, muscoli e pelle, che contornano un calendario che tiene conto del passare del tempo."
+    },
+    {
+     "type": "image",
+     "src": "/media/img/human-path/03.jpg",
+     "width": 1920,
+     "height": 1478
+    },
+    {
+     "type": "text",
+     "text": "Nella parte bassa invece ho voluto evidenziare alcuni aspetti dell'uomo che, evolvendosi, diventa sempre più falso e egoista, perdendo i veri valori fino a mercificare egli stesso per il nuovo dio denaro: la scelta futura, decisa da quale delle 3 porte sulla destra verrà oltrepassata, segnerà l'avvenire."
+    },
+    {
+     "type": "image",
+     "src": "/media/img/human-path/04.jpg",
+     "width": 1920,
+     "height": 1392
+    },
+    {
+     "type": "text",
+     "text": "Le 3 casseforti, anch'esse in sequenza temporale, mostrano le scoperte e le invenzioni dell'uomo: la prima, la più antica, è svuotata e quasi dimenticata, la seconda è la più recente e attuale, e la terza ancora chiusa, rappresenta il futuro al momento (1889) sconosciuto."
+    },
+    {
+     "type": "image",
+     "src": "/media/img/human-path/05.jpg",
+     "width": 1920,
+     "height": 1392
+    },
+    {
+     "type": "text",
+     "text": "Siamo nel 1889 perchè le immagini usate sono datate fino a fine '800, e inoltre essendo l'anno della famosa Esposizione Universale di Parigi diventa qui un'esposizione universale dell'uomo."
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "133835884",
+     "url": "https://vimeo.com/133835884",
+     "embedUrl": "https://player.vimeo.com/video/133835884",
+     "aspect": 56.2,
+     "poster": "/media/poster/vimeo_133835884.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "image",
+     "src": "/media/img/human-path/06.jpg",
+     "width": 1920,
+     "height": 1222
+    }
+   ]
+  },
+  {
+   "slug": "gimmick",
+   "title": "Gimmick",
+   "category": "Projects",
+   "year": 2016,
+   "cover": "/media/cover/gimmick.jpg",
+   "modules": [
+    {
+     "type": "text",
+     "text": "GIMMICK\nby Pietro Melchionda"
+    },
+    {
+     "type": "text",
+     "text": "Creato con la tecnica del collage digitale, questo quadro rappresenta l'essere umano pensante a cui viene eliminato il \"limite\" fisico, sostituito da parti meccaniche sicuro che gli avrebbero migliorato la condizione, ma oltre a rivelarsi diffettose, queste parti lo resero abbastanza macchina da poter essere guidato da altri."
+    },
+    {
+     "type": "image",
+     "src": "/media/img/gimmick/01.jpg",
+     "width": 1920,
+     "height": 2685
+    }
+   ]
+  },
+  {
+   "slug": "circular-venice",
+   "title": "Circular Venice",
+   "category": "Projects",
+   "year": 2016,
+   "cover": "/media/cover/circular-venice.jpg",
+   "modules": [
+    {
+     "type": "image",
+     "src": "/media/img/circular-venice/01.jpg",
+     "width": 1920,
+     "height": 1920
+    },
+    {
+     "type": "image",
+     "src": "/media/img/circular-venice/02.jpg",
+     "width": 1920,
+     "height": 1731
+    },
+    {
+     "type": "image",
+     "src": "/media/img/circular-venice/03.jpg",
+     "width": 1920,
+     "height": 1920
+    }
+   ]
+  },
+  {
+   "slug": "airbrushill",
+   "title": "Airbrushill",
+   "category": "Projects",
+   "year": 2016,
+   "cover": "/media/cover/airbrushill.jpg",
+   "modules": [
+    {
+     "type": "image",
+     "src": "/media/img/airbrushill/01.jpg",
+     "width": 1920,
+     "height": 2237
+    },
+    {
+     "type": "image",
+     "src": "/media/img/airbrushill/02.jpg",
+     "width": 1920,
+     "height": 2477
+    }
+   ]
+  },
+  {
+   "slug": "monegros-24",
+   "title": "VJ VISUALS",
+   "category": "3D",
+   "year": 2025,
+   "cover": "/media/cover/monegros-24.jpg",
+   "modules": [
+    {
+     "type": "text",
+     "text": "BRUNCH MADRID '26"
+    },
+    {
+     "type": "video",
+     "src": "/media/video/TaRdoakdVXo.mp4",
+     "poster": "/media/poster/TaRdoakdVXo.jpg",
+     "width": 4096,
+     "height": 624,
+     "duration": 13,
+     "aspect": 15.23,
+     "maxWidth": 1024
+    },
+    {
+     "type": "video",
+     "src": "/media/video/6cJYapLp4fb.mp4",
+     "poster": "/media/poster/6cJYapLp4fb.jpg",
+     "width": 4096,
+     "height": 624,
+     "duration": 8,
+     "aspect": 15.23,
+     "maxWidth": 1024
+    },
+    {
+     "type": "video",
+     "src": "/media/video/9LEDxLMWCZf.mp4",
+     "poster": "/media/poster/9LEDxLMWCZf.jpg",
+     "width": 4096,
+     "height": 624,
+     "duration": 13,
+     "aspect": 15.23,
+     "maxWidth": 1024
+    },
+    {
+     "type": "video",
+     "src": "/media/video/IgdFy443C8Z.mp4",
+     "poster": "/media/poster/IgdFy443C8Z.jpg",
+     "width": 4096,
+     "height": 624,
+     "duration": 8,
+     "aspect": 15.23,
+     "maxWidth": 1024
+    },
+    {
+     "type": "video",
+     "src": "/media/video/HXRnMhPH7If.mp4",
+     "poster": "/media/poster/HXRnMhPH7If.jpg",
+     "width": 4096,
+     "height": 624,
+     "duration": 8,
+     "aspect": 15.23,
+     "maxWidth": 1024
+    },
+    {
+     "type": "text",
+     "text": "ELROW MADRID '26"
+    },
+    {
+     "type": "video",
+     "src": "/media/video/643m7KUscWa.mp4",
+     "poster": "/media/poster/643m7KUscWa.jpg",
+     "width": 4096,
+     "height": 1364,
+     "duration": 8,
+     "aspect": 33.33,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/LpyJIqtJePj.mp4",
+     "poster": "/media/poster/LpyJIqtJePj.jpg",
+     "width": 2880,
+     "height": 960,
+     "duration": 8,
+     "aspect": 33.28,
+     "maxWidth": 1280
+    },
+    {
+     "type": "video",
+     "src": "/media/video/2kd6UQmiS4b.mp4",
+     "poster": "/media/poster/2kd6UQmiS4b.jpg",
+     "width": 2880,
+     "height": 960,
+     "duration": 16,
+     "aspect": 33.28,
+     "maxWidth": 1280
+    },
+    {
+     "type": "video",
+     "src": "/media/video/EeuEEXRJJR3.mp4",
+     "poster": "/media/poster/EeuEEXRJJR3.jpg",
+     "width": 4096,
+     "height": 1364,
+     "duration": 8,
+     "aspect": 33.33,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/M7Ddpunhbqp.mp4",
+     "poster": "/media/poster/M7Ddpunhbqp.jpg",
+     "width": 4096,
+     "height": 1364,
+     "duration": 8,
+     "aspect": 33.33,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Lr-Exrc-sL5.mp4",
+     "poster": "/media/poster/Lr-Exrc-sL5.jpg",
+     "width": 5760,
+     "height": 1920,
+     "duration": 8,
+     "aspect": 33.33,
+     "maxWidth": 1920
+    },
+    {
+     "type": "text",
+     "text": "Ethereal Decibel '25"
+    },
+    {
+     "type": "video",
+     "src": "/media/video/PVr5_WqEim-.mp4",
+     "poster": "/media/poster/PVr5_WqEim-.jpg",
+     "width": 4096,
+     "height": 2000,
+     "duration": 25,
+     "aspect": 48.85,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/4QHXgycybe5.mp4",
+     "poster": "/media/poster/4QHXgycybe5.jpg",
+     "width": 4096,
+     "height": 2000,
+     "duration": 8,
+     "aspect": 48.85,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/RDxQIofdsvM.mp4",
+     "poster": "/media/poster/RDxQIofdsvM.jpg",
+     "width": 4096,
+     "height": 2000,
+     "duration": 8,
+     "aspect": 48.85,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/6MsQem8SX2S.mp4",
+     "poster": "/media/poster/6MsQem8SX2S.jpg",
+     "width": 4096,
+     "height": 2000,
+     "duration": 14,
+     "aspect": 48.85,
+     "maxWidth": 1920
+    },
+    {
+     "type": "text",
+     "text": "MONEGROS + OWN SPIRIT '24"
+    },
+    {
+     "type": "video",
+     "src": "/media/video/NU8qX3UjDqr.mp4",
+     "poster": "/media/poster/NU8qX3UjDqr.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 22,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/KscnPQKzSTz.mp4",
+     "poster": "/media/poster/KscnPQKzSTz.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 20,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/KpjrLaiahcn.mp4",
+     "poster": "/media/poster/KpjrLaiahcn.jpg",
+     "width": 3840,
+     "height": 2160,
+     "duration": 24,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/PD8sNEWWLup.mp4",
+     "poster": "/media/poster/PD8sNEWWLup.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 10,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/GR57WaWmxMi.mp4",
+     "poster": "/media/poster/GR57WaWmxMi.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 12,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/S_QEFn86Ua9.mp4",
+     "poster": "/media/poster/S_QEFn86Ua9.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 15,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/KD2dACGPwx6.mp4",
+     "poster": "/media/poster/KD2dACGPwx6.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 20,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/BiWGjudyMqS.mp4",
+     "poster": "/media/poster/BiWGjudyMqS.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 18,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/MB3ziXQTmDH.mp4",
+     "poster": "/media/poster/MB3ziXQTmDH.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 40,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/DImyq86P6iu.mp4",
+     "poster": "/media/poster/DImyq86P6iu.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 26,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/J87SuEmSGKP.mp4",
+     "poster": "/media/poster/J87SuEmSGKP.jpg",
+     "width": 4096,
+     "height": 2000,
+     "duration": 8,
+     "aspect": 48.85,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Ggj_Ho6Cf4n.mp4",
+     "poster": "/media/poster/Ggj_Ho6Cf4n.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 34,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/K8eqagwsWB5.mp4",
+     "poster": "/media/poster/K8eqagwsWB5.jpg",
+     "width": 848,
+     "height": 684,
+     "duration": 15,
+     "aspect": 80.67,
+     "maxWidth": 714
+    },
+    {
+     "type": "video",
+     "src": "/media/video/3dHMFAPDhnb.mp4",
+     "poster": "/media/poster/3dHMFAPDhnb.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 31,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/9-mrxjsJFIh.mp4",
+     "poster": "/media/poster/9-mrxjsJFIh.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 25,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/AvTZXPij8Vv.mp4",
+     "poster": "/media/poster/AvTZXPij8Vv.jpg",
+     "width": 3840,
+     "height": 2160,
+     "duration": 16,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/5YaBHxkpbto.mp4",
+     "poster": "/media/poster/5YaBHxkpbto.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 8,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Php7hA7I5cV.mp4",
+     "poster": "/media/poster/Php7hA7I5cV.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 17,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/VZNPUV-Lb3h.mp4",
+     "poster": "/media/poster/VZNPUV-Lb3h.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 32,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/CHF7rN4vTIg.mp4",
+     "poster": "/media/poster/CHF7rN4vTIg.jpg",
+     "width": 848,
+     "height": 478,
+     "duration": 7,
+     "aspect": 56.25,
+     "maxWidth": 640
+    },
+    {
+     "type": "video",
+     "src": "/media/video/U2oewuyHE-8.mp4",
+     "poster": "/media/poster/U2oewuyHE-8.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 24,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/HfACVzV2yKG.mp4",
+     "poster": "/media/poster/HfACVzV2yKG.jpg",
+     "width": 3840,
+     "height": 2160,
+     "duration": 7,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/3oxS9vqoerQ.mp4",
+     "poster": "/media/poster/3oxS9vqoerQ.jpg",
+     "width": 3840,
+     "height": 2160,
+     "duration": 8,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/DCy4epzcfV2.mp4",
+     "poster": "/media/poster/DCy4epzcfV2.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 24,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/KvgjkvUwcvg.mp4",
+     "poster": "/media/poster/KvgjkvUwcvg.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 8,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    },
+    {
+     "type": "video",
+     "src": "/media/video/DEiJTGHtvrP.mp4",
+     "poster": "/media/poster/DEiJTGHtvrP.jpg",
+     "width": 2560,
+     "height": 1440,
+     "duration": 24,
+     "aspect": 56.25,
+     "maxWidth": 1920
+    }
+   ]
+  },
+  {
+   "slug": "copy-of-animations",
+   "title": "Product Design",
+   "category": "3D",
+   "year": 2018,
+   "cover": "/media/cover/copy-of-animations.webp",
+   "modules": [
+    {
+     "type": "video",
+     "src": "/media/video/KFw64fiAKXd.mp4",
+     "poster": "/media/poster/KFw64fiAKXd.jpg",
+     "width": 1440,
+     "height": 2560,
+     "duration": 8,
+     "aspect": 177.78,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/8CJauBjKddx.mp4",
+     "poster": "/media/poster/8CJauBjKddx.jpg",
+     "width": 3500,
+     "height": 3500,
+     "duration": 10,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/G8GW_RW3Iv5.mp4",
+     "poster": "/media/poster/G8GW_RW3Iv5.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 7,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/AETQew9jPxV.mp4",
+     "poster": "/media/poster/AETQew9jPxV.jpg",
+     "width": 900,
+     "height": 1152,
+     "duration": 5,
+     "aspect": 128.13,
+     "maxWidth": 576
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/copy-of-animations/01.webp",
+       "width": 1250,
+       "height": 1600
+      },
+      {
+       "src": "/media/img/copy-of-animations/02.webp",
+       "width": 1250,
+       "height": 1600
+      },
+      {
+       "src": "/media/img/copy-of-animations/03.webp",
+       "width": 1250,
+       "height": 1600
+      },
+      {
+       "src": "/media/img/copy-of-animations/04.webp",
+       "width": 1250,
+       "height": 1600
+      },
+      {
+       "src": "/media/img/copy-of-animations/05.webp",
+       "width": 1250,
+       "height": 1600
+      }
+     ]
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/copy-of-animations/06.webp",
+       "width": 1000,
+       "height": 1200
+      },
+      {
+       "src": "/media/img/copy-of-animations/07.webp",
+       "width": 1000,
+       "height": 1200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "copy-of-3d-animation-vol3",
+   "title": "3D Animation - VR / 360°",
+   "category": "3D",
+   "year": 2018,
+   "cover": "/media/cover/copy-of-3d-animation-vol3.webp",
+   "modules": [
+    {
+     "type": "video",
+     "src": "/media/video/AMLQtxkvpiF.mp4",
+     "poster": "/media/poster/AMLQtxkvpiF.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 81,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Dh6-hg9htSN.mp4",
+     "poster": "/media/poster/Dh6-hg9htSN.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 81,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Qt7oBUHjB4p.mp4",
+     "poster": "/media/poster/Qt7oBUHjB4p.jpg",
+     "width": 2304,
+     "height": 2304,
+     "duration": 90,
+     "aspect": 100,
+     "maxWidth": 2160
+    },
+    {
+     "type": "video",
+     "src": "/media/video/5CKVXTegXJ2.mp4",
+     "poster": "/media/poster/5CKVXTegXJ2.jpg",
+     "width": 2000,
+     "height": 2000,
+     "duration": 25,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Lzv_FMwXhXH.mp4",
+     "poster": "/media/poster/Lzv_FMwXhXH.jpg",
+     "width": 480,
+     "height": 848,
+     "duration": 7,
+     "aspect": 176.67,
+     "maxWidth": 360
+    },
+    {
+     "type": "video",
+     "src": "/media/video/WDrWmuzuuvZ.mp4",
+     "poster": "/media/poster/WDrWmuzuuvZ.jpg",
+     "width": 4096,
+     "height": 4096,
+     "duration": 20,
+     "aspect": 100,
+     "maxWidth": 1080
+    }
+   ]
+  },
+  {
+   "slug": "copy-of-copy-of-animations",
+   "title": "3D Animation - Vol.3",
+   "category": "3D",
+   "year": 2018,
+   "cover": "/media/cover/copy-of-copy-of-animations.webp",
+   "modules": [
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "664277243",
+     "url": "https://vimeo.com/664277243",
+     "embedUrl": "https://player.vimeo.com/video/664277243?h=9fc0085dee",
+     "aspect": 125
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "679461042",
+     "url": "https://vimeo.com/679461042",
+     "embedUrl": "https://player.vimeo.com/video/679461042?h=a2a52f056a&badge=0&autopause=0&player_id=0&app_id=58479",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_679461042.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "560121980",
+     "url": "https://vimeo.com/560121980",
+     "embedUrl": "https://player.vimeo.com/video/560121980",
+     "aspect": 125,
+     "poster": "/media/poster/vimeo_560121980.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "560125034",
+     "url": "https://vimeo.com/560125034",
+     "embedUrl": "https://player.vimeo.com/video/560125034",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_560125034.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "559484421",
+     "url": "https://vimeo.com/559484421",
+     "embedUrl": "https://player.vimeo.com/video/559484421?badge=0&autopause=0&player_id=0&app_id=58479",
+     "aspect": 181.82,
+     "poster": "/media/poster/vimeo_559484421.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "431429233",
+     "url": "https://vimeo.com/431429233",
+     "embedUrl": "https://player.vimeo.com/video/431429233",
+     "aspect": 56.27,
+     "poster": "/media/poster/vimeo_431429233.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "431430061",
+     "url": "https://vimeo.com/431430061",
+     "embedUrl": "https://player.vimeo.com/video/431430061",
+     "aspect": 56.27,
+     "poster": "/media/poster/vimeo_431430061.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "412728637",
+     "url": "https://vimeo.com/412728637",
+     "embedUrl": "https://player.vimeo.com/video/412728637?loop=1",
+     "aspect": 56.3,
+     "poster": "/media/poster/vimeo_412728637.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "395834429",
+     "url": "https://vimeo.com/395834429",
+     "embedUrl": "https://player.vimeo.com/video/395834429",
+     "aspect": 56.25,
+     "poster": "/media/poster/vimeo_395834429.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "408348134",
+     "url": "https://vimeo.com/408348134",
+     "embedUrl": "https://player.vimeo.com/video/408348134",
+     "aspect": 75,
+     "poster": "/media/poster/vimeo_408348134.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "406229361",
+     "url": "https://vimeo.com/406229361",
+     "embedUrl": "https://player.vimeo.com/video/406229361",
+     "aspect": 75,
+     "poster": "/media/poster/vimeo_406229361.jpg",
+     "thumbnail": null
+    }
+   ]
+  },
+  {
+   "slug": "copy-of-animations-1",
+   "title": "3D Animation - Vol.2",
+   "category": "3D",
+   "year": 2018,
+   "cover": "/media/cover/copy-of-animations-1.webp",
+   "modules": [
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "393573881",
+     "url": "https://vimeo.com/393573881",
+     "embedUrl": "https://player.vimeo.com/video/393573881",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_393573881.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "393575779",
+     "url": "https://vimeo.com/393575779",
+     "embedUrl": "https://player.vimeo.com/video/393575779",
+     "aspect": 75,
+     "poster": "/media/poster/vimeo_393575779.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "385790935",
+     "url": "https://vimeo.com/385790935",
+     "embedUrl": "https://player.vimeo.com/video/385790935",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_385790935.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "youtube",
+     "id": "8ZrIXjNg_zc",
+     "url": "https://www.youtube.com/watch?v=8ZrIXjNg_zc",
+     "embedUrl": "https://www.youtube.com/embed/8ZrIXjNg_zc",
+     "aspect": 56.25,
+     "poster": "/media/poster/yt_8ZrIXjNg_zc.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "393577226",
+     "url": "https://vimeo.com/393577226",
+     "embedUrl": "https://player.vimeo.com/video/393577226",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_393577226.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "350524904",
+     "url": "https://vimeo.com/350524904",
+     "embedUrl": "https://player.vimeo.com/video/350524904",
+     "aspect": 56.25,
+     "poster": "/media/poster/vimeo_350524904.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "350336119",
+     "url": "https://vimeo.com/350336119",
+     "embedUrl": "https://player.vimeo.com/video/350336119",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_350336119.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Lac8WkuwBRa.mp4",
+     "poster": "/media/poster/Lac8WkuwBRa.jpg",
+     "width": 1280,
+     "height": 720,
+     "duration": 13,
+     "aspect": 56.25,
+     "maxWidth": 1280
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "345674865",
+     "url": "https://vimeo.com/345674865",
+     "embedUrl": "https://player.vimeo.com/video/345674865",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_345674865.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "340325433",
+     "url": "https://vimeo.com/340325433",
+     "embedUrl": "https://player.vimeo.com/video/340325433",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_340325433.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "335899072",
+     "url": "https://vimeo.com/335899072",
+     "embedUrl": "https://player.vimeo.com/video/335899072",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_335899072.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "330766928",
+     "url": "https://vimeo.com/330766928",
+     "embedUrl": "https://player.vimeo.com/video/330766928",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_330766928.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329115997",
+     "url": "https://vimeo.com/329115997",
+     "embedUrl": "https://player.vimeo.com/video/329115997",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_329115997.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329116478",
+     "url": "https://vimeo.com/329116478",
+     "embedUrl": "https://player.vimeo.com/video/329116478",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_329116478.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "317664694",
+     "url": "https://vimeo.com/317664694",
+     "embedUrl": "https://player.vimeo.com/video/317664694?autoplay=1&loop=1&muted=1",
+     "aspect": 56.25,
+     "poster": "/media/poster/vimeo_317664694.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329119322",
+     "url": "https://vimeo.com/329119322",
+     "embedUrl": "https://player.vimeo.com/video/329119322",
+     "aspect": 56.25,
+     "poster": "/media/poster/vimeo_329119322.jpg",
+     "thumbnail": null
+    }
+   ]
+  },
+  {
+   "slug": "3d-animations",
+   "title": "3D Animations - Vo.1",
+   "category": "3D",
+   "year": 2018,
+   "cover": "/media/cover/3d-animations.jpg",
+   "modules": [
+    {
+     "type": "video",
+     "src": "/media/video/3L7NYhfD3pi.mp4",
+     "poster": "/media/poster/3L7NYhfD3pi.jpg",
+     "width": 1280,
+     "height": 720,
+     "duration": 9,
+     "aspect": 56.25,
+     "maxWidth": 1280
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329120118",
+     "url": "https://vimeo.com/329120118",
+     "embedUrl": "https://player.vimeo.com/video/329120118",
+     "aspect": 62.5,
+     "poster": "/media/poster/vimeo_329120118.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329118832",
+     "url": "https://vimeo.com/329118832",
+     "embedUrl": "https://player.vimeo.com/video/329118832",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_329118832.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329118573",
+     "url": "https://vimeo.com/329118573",
+     "embedUrl": "https://player.vimeo.com/video/329118573",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_329118573.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329120285",
+     "url": "https://vimeo.com/329120285",
+     "embedUrl": "https://player.vimeo.com/video/329120285",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_329120285.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "video",
+     "src": "/media/video/Bq6U8pF9nd_.mp4",
+     "poster": "/media/poster/Bq6U8pF9nd_.jpg",
+     "width": 1280,
+     "height": 1280,
+     "duration": 17,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/JI7UPERztrM.mp4",
+     "poster": "/media/poster/JI7UPERztrM.jpg",
+     "width": 1280,
+     "height": 1280,
+     "duration": 12,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/R9i6ah6vGhF.mp4",
+     "poster": "/media/poster/R9i6ah6vGhF.jpg",
+     "width": 1280,
+     "height": 1280,
+     "duration": 17,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/V4T22G-o9ok.mp4",
+     "poster": "/media/poster/V4T22G-o9ok.jpg",
+     "width": 1280,
+     "height": 1280,
+     "duration": 10,
+     "aspect": 100,
+     "maxWidth": 1080
+    },
+    {
+     "type": "video",
+     "src": "/media/video/CNndAMtE9D2.mp4",
+     "poster": "/media/poster/CNndAMtE9D2.jpg",
+     "width": 1000,
+     "height": 1000,
+     "duration": 13,
+     "aspect": 100,
+     "maxWidth": 720
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329120836",
+     "url": "https://vimeo.com/329120836",
+     "embedUrl": "https://player.vimeo.com/video/329120836",
+     "aspect": 100,
+     "poster": "/media/poster/vimeo_329120836.jpg",
+     "thumbnail": null
+    },
+    {
+     "type": "embed",
+     "provider": "vimeo",
+     "id": "329121118",
+     "url": "https://vimeo.com/329121118",
+     "embedUrl": "https://player.vimeo.com/video/329121118",
+     "aspect": 101.41,
+     "poster": "/media/poster/vimeo_329121118.jpg",
+     "thumbnail": null
+    }
+   ]
+  },
+  {
+   "slug": "stills",
+   "title": "STILLS",
+   "category": "3D",
+   "year": 2023,
+   "cover": "/media/cover/stills.webp",
+   "modules": [
+    {
+     "type": "image",
+     "src": "/media/img/stills/01.jpg",
+     "width": 1920,
+     "height": 1920
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/stills/02.jpg",
+       "width": 1920,
+       "height": 2688
+      },
+      {
+       "src": "/media/img/stills/03.jpg",
+       "width": 1920,
+       "height": 2688
+      }
+     ]
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/stills/04.webp",
+       "width": 3840,
+       "height": 3072
+      },
+      {
+       "src": "/media/img/stills/05.jpg",
+       "width": 1920,
+       "height": 1489
+      },
+      {
+       "src": "/media/img/stills/06.webp",
+       "width": 1013,
+       "height": 743
+      },
+      {
+       "src": "/media/img/stills/07.jpg",
+       "width": 1920,
+       "height": 1920
+      },
+      {
+       "src": "/media/img/stills/08.webp",
+       "width": 3840,
+       "height": 4154
+      },
+      {
+       "src": "/media/img/stills/09.jpg",
+       "width": 1080,
+       "height": 1080
+      },
+      {
+       "src": "/media/img/stills/10.jpg",
+       "width": 1010,
+       "height": 720
+      },
+      {
+       "src": "/media/img/stills/11.webp",
+       "width": 1920,
+       "height": 2400
+      },
+      {
+       "src": "/media/img/stills/12.jpg",
+       "width": 3840,
+       "height": 5118
+      },
+      {
+       "src": "/media/img/stills/13.jpg",
+       "width": 3840,
+       "height": 4800
+      },
+      {
+       "src": "/media/img/stills/14.jpg",
+       "width": 1468,
+       "height": 2528
+      }
+     ]
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/stills/15.jpg",
+       "width": 1150,
+       "height": 1150
+      },
+      {
+       "src": "/media/img/stills/16.jpg",
+       "width": 1150,
+       "height": 1150
+      },
+      {
+       "src": "/media/img/stills/17.jpg",
+       "width": 1150,
+       "height": 1150
+      },
+      {
+       "src": "/media/img/stills/18.jpg",
+       "width": 1150,
+       "height": 1150
+      },
+      {
+       "src": "/media/img/stills/19.jpg",
+       "width": 1150,
+       "height": 1150
+      },
+      {
+       "src": "/media/img/stills/20.jpg",
+       "width": 1150,
+       "height": 1150
+      },
+      {
+       "src": "/media/img/stills/21.jpg",
+       "width": 1150,
+       "height": 1150
+      },
+      {
+       "src": "/media/img/stills/22.jpg",
+       "width": 1150,
+       "height": 1150
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "clothes",
+   "title": "Clothes",
+   "category": "3D",
+   "year": 2023,
+   "cover": "/media/cover/clothes.webp",
+   "modules": [
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/clothes/01.webp",
+       "width": 1920,
+       "height": 3413
+      },
+      {
+       "src": "/media/img/clothes/02.webp",
+       "width": 1920,
+       "height": 3413
+      },
+      {
+       "src": "/media/img/clothes/03.webp",
+       "width": 1007,
+       "height": 1789
+      },
+      {
+       "src": "/media/img/clothes/04.webp",
+       "width": 1920,
+       "height": 3412
+      },
+      {
+       "src": "/media/img/clothes/05.webp",
+       "width": 1418,
+       "height": 2520
+      },
+      {
+       "src": "/media/img/clothes/06.webp",
+       "width": 1567,
+       "height": 2785
+      },
+      {
+       "src": "/media/img/clothes/07.webp",
+       "width": 1510,
+       "height": 2684
+      },
+      {
+       "src": "/media/img/clothes/08.webp",
+       "width": 1687,
+       "height": 2998
+      },
+      {
+       "src": "/media/img/clothes/09.webp",
+       "width": 1920,
+       "height": 3412
+      },
+      {
+       "src": "/media/img/clothes/10.webp",
+       "width": 1453,
+       "height": 2583
+      },
+      {
+       "src": "/media/img/clothes/11.webp",
+       "width": 1920,
+       "height": 3413
+      },
+      {
+       "src": "/media/img/clothes/12.webp",
+       "width": 1920,
+       "height": 3412
+      },
+      {
+       "src": "/media/img/clothes/13.webp",
+       "width": 1920,
+       "height": 3413
+      },
+      {
+       "src": "/media/img/clothes/14.webp",
+       "width": 1503,
+       "height": 2671
+      },
+      {
+       "src": "/media/img/clothes/15.webp",
+       "width": 1920,
+       "height": 3413
+      },
+      {
+       "src": "/media/img/clothes/16.webp",
+       "width": 1920,
+       "height": 3412
+      }
+     ]
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/clothes/17.jpg",
+       "width": 1920,
+       "height": 831
+      },
+      {
+       "src": "/media/img/clothes/18.jpg",
+       "width": 1920,
+       "height": 831
+      },
+      {
+       "src": "/media/img/clothes/19.jpg",
+       "width": 1920,
+       "height": 831
+      },
+      {
+       "src": "/media/img/clothes/20.jpg",
+       "width": 1920,
+       "height": 831
+      },
+      {
+       "src": "/media/img/clothes/21.jpg",
+       "width": 1920,
+       "height": 831
+      },
+      {
+       "src": "/media/img/clothes/22.jpg",
+       "width": 1920,
+       "height": 831
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "logos",
+   "title": "LOGOS",
+   "category": "Graphic Design",
+   "year": 2023,
+   "cover": "/media/cover/logos.webp",
+   "modules": [
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/logos/01.webp",
+       "width": 1920,
+       "height": 1557
+      },
+      {
+       "src": "/media/img/logos/02.jpg",
+       "width": 1920,
+       "height": 867
+      },
+      {
+       "src": "/media/img/logos/03.jpg",
+       "width": 915,
+       "height": 787
+      },
+      {
+       "src": "/media/img/logos/04.webp",
+       "width": 1920,
+       "height": 1518
+      },
+      {
+       "src": "/media/img/logos/05.jpg",
+       "width": 1920,
+       "height": 2822
+      },
+      {
+       "src": "/media/img/logos/06.jpg",
+       "width": 3840,
+       "height": 2958
+      }
+     ]
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/logos/07.webp",
+       "width": 3840,
+       "height": 1391
+      },
+      {
+       "src": "/media/img/logos/08.webp",
+       "width": 1920,
+       "height": 2204
+      },
+      {
+       "src": "/media/img/logos/09.webp",
+       "width": 781,
+       "height": 394
+      },
+      {
+       "src": "/media/img/logos/10.webp",
+       "width": 1500,
+       "height": 2151
+      },
+      {
+       "src": "/media/img/logos/11.jpg",
+       "width": 3840,
+       "height": 3665
+      },
+      {
+       "src": "/media/img/logos/12.webp",
+       "width": 855,
+       "height": 712
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "flyers",
+   "title": "FLYERS",
+   "category": "Graphic Design",
+   "year": 2023,
+   "cover": "/media/cover/flyers.jpg",
+   "modules": [
+    {
+     "type": "video",
+     "src": "/media/video/VHpsTH4hitz.mp4",
+     "poster": "/media/poster/VHpsTH4hitz.jpg",
+     "width": 1724,
+     "height": 1920,
+     "duration": 30,
+     "aspect": 111.3,
+     "maxWidth": 1080
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/flyers/01.jpg",
+       "width": 1920,
+       "height": 2715
+      },
+      {
+       "src": "/media/img/flyers/02.jpg",
+       "width": 1920,
+       "height": 2679
+      },
+      {
+       "src": "/media/img/flyers/03.jpg",
+       "width": 1526,
+       "height": 2094
+      },
+      {
+       "src": "/media/img/flyers/04.jpg",
+       "width": 1908,
+       "height": 1322
+      },
+      {
+       "src": "/media/img/flyers/05.jpg",
+       "width": 1920,
+       "height": 2715
+      },
+      {
+       "src": "/media/img/flyers/06.jpg",
+       "width": 1920,
+       "height": 2715
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "rrss",
+   "title": "RRSS",
+   "category": "Graphic Design",
+   "year": 2023,
+   "cover": "/media/cover/rrss.jpg",
+   "modules": [
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/rrss/01.webp",
+       "width": 1700,
+       "height": 1700
+      },
+      {
+       "src": "/media/img/rrss/02.jpg",
+       "width": 1772,
+       "height": 1772
+      },
+      {
+       "src": "/media/img/rrss/03.webp",
+       "width": 1181,
+       "height": 1181
+      },
+      {
+       "src": "/media/img/rrss/04.webp",
+       "width": 1181,
+       "height": 1181
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "music-albums",
+   "title": "MUSIC ALBUMS",
+   "category": "Graphic Design",
+   "year": 2023,
+   "cover": "/media/cover/music-albums.jpg",
+   "modules": [
+    {
+     "type": "image",
+     "src": "/media/img/music-albums/01.webp",
+     "width": 1920,
+     "height": 1930
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/music-albums/02.webp",
+       "width": 1920,
+       "height": 971
+      },
+      {
+       "src": "/media/img/music-albums/03.webp",
+       "width": 1920,
+       "height": 970
+      }
+     ]
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/music-albums/04.jpg",
+       "width": 3840,
+       "height": 3840
+      },
+      {
+       "src": "/media/img/music-albums/05.jpg",
+       "width": 599,
+       "height": 591
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/media/img/music-albums/06.jpg",
+     "width": 1920,
+     "height": 1885
+    }
+   ]
+  },
+  {
+   "slug": "prova",
+   "title": "ART CATALOGS",
+   "category": "Graphic Design",
+   "year": 2026,
+   "cover": "/media/cover/prova.webp",
+   "modules": [
+    {
+     "type": "text",
+     "text": "- INTERNATIONAL VISIONS -"
+    },
+    {
+     "type": "image",
+     "src": "/media/img/prova/01.webp",
+     "width": 1920,
+     "height": 1309
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/prova/02.webp",
+       "width": 970,
+       "height": 2041
+      },
+      {
+       "src": "/media/img/prova/03.webp",
+       "width": 970,
+       "height": 2017
+      },
+      {
+       "src": "/media/img/prova/04.webp",
+       "width": 970,
+       "height": 2028
+      },
+      {
+       "src": "/media/img/prova/05.webp",
+       "width": 970,
+       "height": 2017
+      },
+      {
+       "src": "/media/img/prova/06.webp",
+       "width": 970,
+       "height": 2041
+      },
+      {
+       "src": "/media/img/prova/07.webp",
+       "width": 970,
+       "height": 2017
+      },
+      {
+       "src": "/media/img/prova/08.webp",
+       "width": 970,
+       "height": 2041
+      },
+      {
+       "src": "/media/img/prova/09.webp",
+       "width": 970,
+       "height": 2017
+      },
+      {
+       "src": "/media/img/prova/10.webp",
+       "width": 970,
+       "height": 2041
+      },
+      {
+       "src": "/media/img/prova/11.webp",
+       "width": 970,
+       "height": 1999
+      },
+      {
+       "src": "/media/img/prova/12.webp",
+       "width": 970,
+       "height": 1998
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "- FORMA LUCE COLORE -"
+    },
+    {
+     "type": "image",
+     "src": "/media/img/prova/13.webp",
+     "width": 1920,
+     "height": 1338
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/prova/14.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/15.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/16.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/17.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/18.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/19.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/20.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/21.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/22.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/23.webp",
+       "width": 768,
+       "height": 1656
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "- NUOVE ESPRESSIONI -"
+    },
+    {
+     "type": "gallery",
+     "items": [
+      {
+       "src": "/media/img/prova/24.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/25.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/26.webp",
+       "width": 768,
+       "height": 1657
+      },
+      {
+       "src": "/media/img/prova/27.webp",
+       "width": 768,
+       "height": 1657
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
