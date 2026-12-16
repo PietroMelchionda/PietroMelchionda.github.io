@@ -36,8 +36,19 @@ const en = {
     tagline: '3D animation, video editing, VFX, graphic design, photography and digital art.',
   },
   home: {
-    captionTop: 'Pietro Melchionda — Visual Artist & Motion Designer',
-    captionBottom: '3D animation, video editing, VFX, graphic design, photography and digital art',
+    role: 'Visual Artist & Motion Designer',
+    tagsLabel: 'Services',
+    tags: {
+      videoProducer: 'Video Producer',
+      motionDesign: 'Motion Design',
+      videoEditing: 'Video Editing',
+      modelling: '3D Modelling',
+      animation: '3D Animation',
+      videoMapping: 'Video Mapping',
+      graphicDesign: 'Graphic Design',
+      generativeAI: 'Local Generative AI',
+      aiTooling: 'AI Tooling for DCC',
+    },
     reachOut: 'Get in touch',
     stats: {
       projects: ['Projects', 'in the portfolio'],
@@ -172,8 +183,19 @@ const es: Dict = {
     tagline: 'Animación 3D, edición de vídeo, VFX, diseño gráfico, fotografía y arte digital.',
   },
   home: {
-    captionTop: 'Pietro Melchionda — Artista visual y diseñador de movimiento',
-    captionBottom: 'Animación 3D, edición de vídeo, VFX, diseño gráfico, fotografía y arte digital',
+    role: 'Artista visual y diseñador de movimiento',
+    tagsLabel: 'Servicios',
+    tags: {
+      videoProducer: 'Productor de vídeo',
+      motionDesign: 'Diseño de movimiento',
+      videoEditing: 'Edición de vídeo',
+      modelling: 'Modelado 3D',
+      animation: 'Animación 3D',
+      videoMapping: 'Vídeo mapping',
+      graphicDesign: 'Diseño gráfico',
+      generativeAI: 'IA generativa local',
+      aiTooling: 'Herramientas de IA para DCC',
+    },
     reachOut: 'Ponte en contacto',
     stats: {
       projects: ['Proyectos', 'en el porfolio'],

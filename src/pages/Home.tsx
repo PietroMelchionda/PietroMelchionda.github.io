@@ -9,12 +9,32 @@ import { Holo } from '../components/Holo'
 import { Nav } from '../components/Nav'
 import { ProjectCard } from '../components/ProjectCard'
 import { CATEGORIES, PROJECTS, SITE, projectStats } from '../data'
-import { useT } from '../i18n'
+import { useT, type Dict } from '../i18n'
+import { cx } from '../lib/cx'
 import { useDocumentTitle } from '../lib/storage'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 const YEARS = 2026 - 2015 + 1
 const HEADLINE = ['Pietro', 'Melchionda']
+
+type TagKey = keyof Dict['home']['tags']
+
+/** Service labels scattered at the sides of the chrome knot. */
+const SIDE_TAGS: { key: TagKey; place: string }[] = [
+  { key: 'videoProducer', place: 'right-full top-[4%] -mr-[4%] text-right sm:mr-3 lg:top-[6%]' },
+  { key: 'modelling', place: 'right-full top-[36%] -mr-[4%] text-right sm:mr-3 lg:top-[38%]' },
+  { key: 'graphicDesign', place: 'right-full top-[68%] -mr-[4%] text-right sm:mr-3 lg:top-[70%]' },
+  { key: 'motionDesign', place: 'left-full top-[8%] -ml-[4%] sm:ml-3 lg:top-[8%]' },
+  { key: 'videoEditing', place: 'left-full top-[40%] -ml-[4%] sm:ml-3 lg:top-[38%]' },
+  { key: 'videoMapping', place: 'left-full top-[72%] -ml-[4%] sm:ml-3 lg:top-[66%]' },
+]
+
+/** Service labels under the chrome knot, staggered. */
+const BELOW_TAGS: { key: TagKey; place: string }[] = [
+  { key: 'animation', place: '' },
+  { key: 'generativeAI', place: 'mt-2' },
+  { key: 'aiTooling', place: 'mt-1' },
+]
 
 /** Fisher-Yates shuffle: a new order on every page load. */
 function shuffle<T>(items: T[]): T[] {
@@ -31,22 +51,29 @@ function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-[var(--radius-card)] bg-card px-5 pt-3 pb-6 sm:px-8 lg:pb-9">
       <Nav />
-      <div className="relative flex flex-1 flex-col lg:grid lg:h-[clamp(460px,calc(100svh-420px),660px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr_auto_auto] lg:gap-y-[clamp(0.9rem,2.2svh,1.6rem)]">
-        {/* The chrome knot */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, rotate: -8 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1.4, ease: EASE }}
-          className="order-3 mx-auto -my-4 w-[min(92vw,480px)] lg:absolute lg:top-0 lg:left-[13%] lg:m-0 lg:w-[min(39vw,calc((100svh-420px)*0.85),520px)]"
-        >
-          <Holo kind="knot" motion priority />
-        </motion.div>
-
-        {/* Captions, left */}
-        <p className="caps relative z-10 order-2 mt-10 max-w-[13rem] lg:absolute lg:top-[40%] lg:left-0 lg:mt-0 lg:max-w-[10rem]">{t.home.captionTop}</p>
-        <p className="caps relative z-10 order-5 mt-8 max-w-[15rem] self-end text-right lg:col-start-1 lg:row-start-4 lg:mt-0 lg:ml-[11%] lg:self-end lg:text-left">
-          {t.home.captionBottom}
-        </p>
+      <div className="relative flex flex-1 flex-col lg:grid lg:h-[clamp(460px,calc(100svh-420px),660px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr_auto_auto_auto] lg:gap-y-[clamp(0.9rem,2.2svh,1.6rem)]">
+        {/* The chrome knot, with the services scattered around it */}
+        <div className="relative order-3 mx-auto mt-6 mb-16 w-[min(60vw,300px)] sm:mb-12 sm:w-[min(52vw,420px)] lg:absolute lg:top-0 lg:left-[9%] lg:m-0 lg:w-[min(39vw,calc((100svh-420px)*0.85),520px)]">
+          <motion.div initial={{ opacity: 0, scale: 0.9, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.4, ease: EASE }}>
+            <Holo kind="knot" motion priority />
+          </motion.div>
+          <ul aria-label={t.home.tagsLabel} className="caps absolute inset-0 text-[10px] sm:text-[11px] lg:text-xs">
+            {SIDE_TAGS.map(({ key, place }) => (
+              <li key={key} className={cx('absolute w-max max-w-[4rem] sm:max-w-[5.5rem] xl:max-w-[7rem]', place)}>
+                {t.home.tags[key]}
+              </li>
+            ))}
+            <li className="absolute inset-x-0 top-full mt-2 sm:mt-3">
+              <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 sm:justify-between">
+                {BELOW_TAGS.map(({ key, place }) => (
+                  <li key={key} className={cx('max-w-[9rem]', place)}>
+                    {t.home.tags[key]}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          </ul>
+        </div>
 
         {/* Right side: stats on top, then name, then get in touch */}
         <div className="relative z-10 order-1 mt-8 flex flex-col items-end gap-5 sm:mt-10 lg:contents">
@@ -67,11 +94,12 @@ function Hero() {
               </span>
             ))}
           </h1>
+          <p className="caps relative z-10 text-right text-muted lg:col-start-2 lg:row-start-4 lg:justify-self-end">{t.home.role}</p>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
-            className="relative z-10 lg:col-start-2 lg:row-start-4 lg:justify-self-end"
+            className="relative z-10 lg:col-start-2 lg:row-start-5 lg:justify-self-end"
           >
             <ArrowLink to="/contact">{t.home.reachOut}</ArrowLink>
           </motion.div>
