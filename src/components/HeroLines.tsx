@@ -4,15 +4,14 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { cx } from '../lib/cx'
 
 /*
-  Sinuous chrome lines for the home hero. Decorations only (aria-hidden):
-  - two thin orbital rings around the chrome knot, one with a small bead
-    gliding along it;
-  - one wavy chrome wire per service label that comes out from behind the
-    knot and ends on a small bead next to the label;
-  - three longer ribbons that flow from the knot into the empty space on the
-    right, with two little sparkles.
-  Wires are measured against the real label boxes (both languages, any
-  wrapping) and show from 1280 px up, where there is room around the knot.
+  Sinuous chrome wires for the home hero. Decorations only (aria-hidden):
+  - two thin orbital rings around the chrome knot, the main one with a small
+    bead gliding along it;
+  - one wavy chrome wire per service label: it comes out from behind the knot
+    and ends on a small bead next to the label. The curves start from the real
+    label boxes (both languages, any wrapping) and each one gets its own bends,
+    so the whole set looks organic and never repeats.
+  Wires show from 1280 px up, where there is room around the knot.
   All motion respects prefers-reduced-motion.
 */
 
@@ -34,60 +33,75 @@ const IRI: [number, string][] = [
   [1, '#2a0790'],
 ]
 
-/* Wire templates, as offsets from the bead at the label end:
-   start, control 1, control 2, middle point, control 3, control 4. */
-const LEFT_T = [
-  [214, 90, 160, 66, 136, -10, 82, -12, 46, -14, 42, 44],
-  [184, 24, 136, 38, 114, -38, 66, -30, 36, -25, 38, 30],
-  [204, -62, 158, -78, 128, -10, 80, 2, 44, 11, 36, 28],
-]
-const RIGHT_T = [
-  [-192, 56, -140, 46, -114, -28, -66, -24, -28, -20, -24, 26],
-  [-142, -14, -92, -24, -70, 48, -28, 38, -4, 32, -8, 14],
-  [-162, 30, -114, 42, -82, -26, -40, -14, -12, -6, -6, 10],
-]
-const BELOW_T = [
-  [122, -108, 86, -76, 82, -32, 42, -36, 12, -39, 8, -12],
-  [56, -124, 18, -90, -12, -66, 20, -38, 40, -22, 20, -14],
-  [-112, -104, -84, -64, -58, -30, -22, -34, 4, -37, 2, -14],
-]
+/** Centre of the knot inside the 520 viewBox (the knot image sits at 88%, offset 6% from the top). */
+const KNOT = { x: 257, y: 247 }
+const GRADS: Grad[] = ['A', 'B', 'C', 'D']
 
-type Wire = { key: string; d: string; bx: number; by: number; grad: Grad; delay: number }
-type Ribbon = { key: string; d: string; bx?: number; by?: number; grad: Grad; w: number; delay: number }
+type Wire = { key: string; d: string; bx: number; by: number; grad: Grad; delay: number; dur: number; seed: number }
 
-const FLOW: Ribbon[] = [
-  {
-    key: 'flow-1',
-    d: 'M 352 190 C 420 150 466 104 540 112 C 606 120 648 168 716 128 C 778 90 840 76 906 112 C 950 136 982 150 1004 134 C 1036 116 1076 96 1108 112 C 1138 126 1156 144 1178 130 C 1204 118 1236 116 1266 126 C 1300 138 1334 144 1376 132 C 1410 124 1440 128 1470 122',
-    bx: 1474,
-    by: 121,
-    grad: 'D',
-    w: 6,
-    delay: 0.65,
-  },
-  {
-    key: 'flow-2',
-    d: 'M 168 108 C 126 86 92 132 52 114 C 12 96 -20 72 -56 104 C -84 128 -104 140 -122 120',
-    grad: 'D',
-    w: 5.6,
-    delay: 0.8,
-  },
-  {
-    key: 'flow-3',
-    d: 'M 370 410 C 410 440 440 470 486 462 C 524 455 532 500 568 502 C 596 503 606 528 632 530',
-    bx: 636,
-    by: 530,
-    grad: 'D',
-    w: 5.6,
-    delay: 0.95,
-  },
-]
+/** Stable pseudo-random value in [0, 1) for a text seed. */
+function hash(s: string) {
+  let h = 2166136261
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return (h >>> 0) / 4294967295
+}
+const rand = (seed: number, n: number) => {
+  const x = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453
+  return x - Math.floor(x)
+}
 
 const f = (n: number) => n.toFixed(1)
 
-function curve(bx: number, by: number, o: number[]) {
-  const p = (i: number) => `${f(bx + o[i])} ${f(by + o[i + 1])}`
-  return `M ${p(0)} C ${p(2)} ${p(4)} ${p(6)} C ${p(8)} ${p(10)} ${f(bx)} ${f(by)}`
+/** Smooth cubic path through points (Catmull-Rom). */
+function smooth(points: [number, number][]) {
+  let d = `M ${f(points[0][0])} ${f(points[0][1])}`
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] ?? points[i]
+    const p1 = points[i]
+    const p2 = points[i + 1]
+    const p3 = points[i + 2] ?? p2
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6
+    d += ` C ${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(p2[0])} ${f(p2[1])}`
+  }
+  return d
+}
+
+/** Builds an organic wavy wire from behind the knot to the bead at (bx, by). */
+function makeWire(key: string, bx: number, by: number): string {
+  const s = hash(key)
+  const dx = bx - KNOT.x
+  const dy = by - KNOT.y
+  const dist = Math.hypot(dx, dy) || 1
+  const ux = dx / dist
+  const uy = dy / dist
+  /* Start well inside the knot, so the wire always comes out from behind it. */
+  const r0 = 24 + rand(s, 1) * 34
+  const ax = KNOT.x + ux * r0
+  const ay = KNOT.y + uy * r0
+  const cx = bx - ax
+  const cy = by - ay
+  const L = Math.hypot(cx, cy) || 1
+  const vx = cx / L
+  const vy = cy / L
+  const nx = -vy
+  const ny = vx
+  const lobes = Math.max(2, Math.round(L / 88))
+  const wave = (L / lobes) * (0.12 + rand(s, 2) * 0.05)
+  const bend = L * (0.02 + rand(s, 3) * 0.035) * (rand(s, 4) < 0.5 ? -1 : 1)
+  const steps = lobes * 2
+  const points: [number, number][] = []
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps
+    const off = (i === 0 || i === steps ? 0 : Math.sin(Math.PI * lobes * t) * wave) + bend * Math.sin(Math.PI * t)
+    points.push([ax + cx * t + nx * off, ay + cy * t + ny * off])
+  }
+  return smooth(points)
 }
 
 /** Reads the real label boxes and builds one wire per label. */
@@ -99,49 +113,48 @@ function measure(host: HTMLElement | null): Wire[] {
   const k = VIEW / wrap.width
   const list = host.querySelector('[data-hero-tags]')
   if (!list) return []
-  const items = [...list.querySelectorAll('li')].filter((li) => !li.querySelector('ul'))
-  const left: { y: number; x: number; b: number }[] = []
-  const right: { y: number; x: number; b: number }[] = []
-  const below: { y: number; x: number; b: number; first: number }[] = []
-  for (const li of items) {
+  const out: Wire[] = []
+  let i = 0
+  for (const li of list.querySelectorAll('li[data-tag]')) {
+    const key = li.getAttribute('data-tag')
+    if (!key) continue
     const range = document.createRange()
     range.selectNodeContents(li)
     const boxes = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0)
     if (!boxes.length) continue
-    const first = Math.min(...boxes.map((r) => r.top))
-    const last = Math.max(...boxes.map((r) => r.bottom))
-    const l = (Math.min(...boxes.map((r) => r.left)) - wrap.left) * k
-    const rr = (Math.max(...boxes.map((r) => r.right)) - wrap.left) * k
-    const t = (first - wrap.top) * k
-    const b = (last - wrap.top) * k
-    if (rr <= 6) left.push({ y: (t + b) / 2, x: rr, b: rr + 9 })
-    else if (l >= VIEW - 6) right.push({ y: (t + b) / 2, x: l, b: l - 9 })
-    else below.push({ y: t, x: (l + rr) / 2, b: (l + rr) / 2, first })
-  }
-  const byY = (a: { y: number }, b: { y: number }) => a.y - b.y
-  left.sort(byY)
-  right.sort(byY)
-  below.sort((a, b) => a.x - b.x)
-  const wires: Wire[] = []
-  const sideGrads: Grad[] = ['A', 'C', 'B']
-  left.forEach((p, i) => {
-    if (i >= LEFT_T.length) return
-    wires.push({ key: `l-${i}`, d: curve(p.b, p.y, LEFT_T[i]), bx: p.b, by: p.y, grad: sideGrads[i], delay: 0.35 + i * 0.09 })
-  })
-  right.forEach((p, i) => {
-    if (i >= RIGHT_T.length) return
-    wires.push({ key: `r-${i}`, d: curve(p.b, p.y, RIGHT_T[i]), bx: p.b, by: p.y, grad: sideGrads[(i + 1) % 3], delay: 0.42 + i * 0.09 })
-  })
-  /* Below wires only when the three labels sit in one spread row (the row is staggered a little). */
-  const tops = below.map((p) => p.first)
-  const sameRow = below.length === 3 && Math.max(...tops) - Math.min(...tops) < 14
-  const spread = sameRow && below[0].x < VIEW * 0.32 && below[1].x > VIEW * 0.34 && below[1].x < VIEW * 0.66 && below[2].x > VIEW * 0.68
-  if (spread) {
-    below.forEach((p, i) => {
-      wires.push({ key: `b-${i}`, d: curve(p.b, p.y - 9, BELOW_T[i]), bx: p.b, by: p.y - 9, grad: sideGrads[(i + 2) % 3], delay: 0.5 + i * 0.09 })
+    const top = Math.min(...boxes.map((r) => r.top))
+    const bottom = Math.max(...boxes.map((r) => r.bottom))
+    const left = Math.min(...boxes.map((r) => r.left))
+    const right = Math.max(...boxes.map((r) => r.right))
+    let bx: number
+    let by: number
+    if (top - wrap.top >= wrap.height - 2) {
+      /* Label under the knot: bead above the text, on its horizontal centre. */
+      bx = ((left + right) / 2 - wrap.left) * k
+      by = (top - wrap.top) * k - 11
+    } else if ((left + right) / 2 < wrap.left + wrap.width / 2) {
+      /* Label on the left: bead at the right end of the text. */
+      bx = (right - wrap.left) * k + 9
+      by = ((top + bottom) / 2 - wrap.top) * k
+    } else {
+      /* Label on the right: bead at the left end of the text. */
+      bx = (left - wrap.left) * k - 9
+      by = ((top + bottom) / 2 - wrap.top) * k
+    }
+    const h = hash(key)
+    out.push({
+      key,
+      d: makeWire(key, bx, by),
+      bx,
+      by,
+      grad: GRADS[Math.floor(hash(key + 'g') * GRADS.length) % GRADS.length],
+      delay: 0.3 + i * 0.085,
+      dur: 1 + rand(h, 7) * 0.35,
+      seed: h,
     })
+    i++
   }
-  return wires
+  return out
 }
 
 function Chrome({
@@ -149,16 +162,16 @@ function Chrome({
   grad,
   w,
   delay,
+  dur,
   reduce,
-  glow = false,
   url,
 }: {
   d: string
   grad: Grad
   w: number
   delay: number
+  dur: number
   reduce: boolean
-  glow?: boolean
   url: (s: string) => string
 }) {
   const draw = reduce
@@ -166,68 +179,45 @@ function Chrome({
     : ({
         initial: { pathLength: 0, opacity: 0 },
         animate: { pathLength: 1, opacity: 1 },
-        transition: { duration: 1.05, delay, ease: EASE },
+        transition: { duration: dur, delay, ease: EASE },
       } as const)
-  const g = url(`g${grad}`)
   return (
     <>
-      {glow && (
-        <motion.path
-          d={d}
-          fill="none"
-          stroke={g}
-          strokeWidth={w + 10}
-          strokeLinecap="round"
-          filter={url('glow')}
-          initial={reduce ? undefined : { opacity: 0 }}
-          animate={{ opacity: 0.22 }}
-          transition={{ duration: 0.9, delay }}
-        />
-      )}
-      <motion.path d={d} fill="none" stroke={url('edge')} strokeWidth={w + 2.6} strokeLinecap="round" {...draw} />
-      <motion.path d={d} fill="none" stroke={g} strokeWidth={w} strokeLinecap="round" {...draw} />
+      <motion.path d={d} fill="none" stroke={url('edge')} strokeWidth={w + 2} strokeLinecap="round" {...draw} />
+      <motion.path d={d} fill="none" stroke={url(`g${grad}`)} strokeWidth={w} strokeLinecap="round" {...draw} />
       <motion.path
         d={d}
         fill="none"
         stroke="#fff"
-        strokeOpacity={0.85}
-        strokeWidth={Math.max(0.9, w * 0.24)}
+        strokeOpacity={0.8}
+        strokeWidth={Math.max(0.8, w * 0.22)}
         strokeLinecap="round"
         filter={url('soft')}
-        transform="translate(-0.8 -0.9)"
+        transform="translate(-0.7 -0.8)"
         {...draw}
       />
     </>
   )
 }
 
-function Bead({ x, y, delay, reduce, url }: { x: number; y: number; delay: number; reduce: boolean; url: (s: string) => string }) {
+function Bead({ x, y, delay, seed, reduce, url }: { x: number; y: number; delay: number; seed: number; reduce: boolean; url: (s: string) => string }) {
   return (
     <motion.g
       initial={reduce ? undefined : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.45, delay, ease: 'easeOut' }}
+      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
     >
-      <circle cx={x} cy={y} r={16} fill={url('halo')} />
-      <circle cx={x} cy={y} r={6.2} fill={url('orb')} stroke="#fff" strokeOpacity={0.65} strokeWidth={1.1} />
-    </motion.g>
-  )
-}
-
-function Sparkle({ x, y, s, delay, reduce, url }: { x: number; y: number; s: number; delay: number; reduce: boolean; url: (s: string) => string }) {
-  const d = 'M 0 -12 C 1.5 -4 4 -1.5 12 0 C 4 1.5 1.5 4 0 12 C -1.5 4 -4 1.5 -12 0 C -4 -1.5 -1.5 -4 0 -12 Z'
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <motion.path
-        d={d}
-        fill={url('gB')}
-        stroke="#2a0790"
-        strokeWidth={1.2 / s}
-        initial={reduce ? undefined : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay, ease: EASE }}
+      <motion.circle
+        cx={x}
+        cy={y}
+        r={15}
+        fill={url('halo')}
+        initial={reduce ? { opacity: 0.7 } : { opacity: 0 }}
+        animate={{ opacity: reduce ? 0.7 : [0.55, 1, 0.55] }}
+        transition={reduce ? { duration: 0.5, delay } : { duration: 4.4 + seed * 2.6, repeat: Infinity, ease: 'easeInOut', delay }}
       />
-    </g>
+      <circle cx={x} cy={y} r={5.8} fill={url('orb')} stroke="#fff" strokeOpacity={0.7} strokeWidth={1.1} />
+    </motion.g>
   )
 }
 
@@ -276,27 +266,27 @@ export function HeroLines({ className }: { className?: string }) {
       className={cx('pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible', className)}
     >
       <defs>
-        <linearGradient id={id('gA')} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={id('gA')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="520">
           {IRI.map(([o, c]) => (
             <stop key={o} offset={o} stopColor={c} />
           ))}
         </linearGradient>
-        <linearGradient id={id('gB')} x1="1" y1="0" x2="0" y2="1">
+        <linearGradient id={id('gB')} gradientUnits="userSpaceOnUse" x1="520" y1="0" x2="0" y2="520">
           {IRI.map(([o, c]) => (
             <stop key={o} offset={o} stopColor={c} />
           ))}
         </linearGradient>
-        <linearGradient id={id('gC')} x1="0" y1="1" x2="1" y2="0">
+        <linearGradient id={id('gC')} gradientUnits="userSpaceOnUse" x1="0" y1="520" x2="520" y2="0">
           {IRI.map(([o, c]) => (
             <stop key={o} offset={o} stopColor={c} />
           ))}
         </linearGradient>
-        <linearGradient id={id('gD')} x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={id('gD')} gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="520" y2="260">
           {IRI.map(([o, c]) => (
             <stop key={o} offset={o} stopColor={c} />
           ))}
         </linearGradient>
-        <linearGradient id={id('edge')} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={id('edge')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="520">
           <stop offset="0" stopColor="#3a0db8" />
           <stop offset="1" stopColor="#0e0333" />
         </linearGradient>
@@ -321,19 +311,19 @@ export function HeroLines({ className }: { className?: string }) {
         </filter>
       </defs>
 
-      {/* Orbital rings around the knot, with a bead gliding on the main one */}
+      {/* Thin orbital rings around the knot, with a small bead gliding on the main one */}
       <g transform="rotate(-18 260 262)">
         <motion.g initial={reduce ? undefined : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.35 }}>
-          <ellipse cx="260" cy="262" rx="236" ry="94" fill="none" stroke={url('gC')} strokeWidth="9" opacity="0.18" filter={url('glow')} />
-          <ellipse cx="260" cy="262" rx="236" ry="94" fill="none" stroke={url('edge')} strokeWidth="3.8" strokeOpacity="0.8" />
-          <ellipse cx="260" cy="262" rx="236" ry="94" fill="none" stroke={url('gC')} strokeWidth="2.4" />
-          <ellipse cx="258.6" cy="260.6" rx="236" ry="94" fill="none" stroke="#fff" strokeOpacity="0.65" strokeWidth="0.7" filter={url('soft')} />
+          <ellipse cx="260" cy="262" rx="236" ry="94" fill="none" stroke={url('gC')} strokeWidth="8" opacity="0.12" filter={url('glow')} />
+          <ellipse cx="260" cy="262" rx="236" ry="94" fill="none" stroke={url('edge')} strokeWidth="3" strokeOpacity="0.62" />
+          <ellipse cx="260" cy="262" rx="236" ry="94" fill="none" stroke={url('gC')} strokeWidth="1.9" />
+          <ellipse cx="258.8" cy="260.8" rx="236" ry="94" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="0.6" filter={url('soft')} />
         </motion.g>
         {!reduce && (
           <g>
-            <animateMotion dur="26s" repeatCount="indefinite" path="M 496 262 A 236 94 0 1 1 24 262 A 236 94 0 1 1 496 262" />
-            <circle r="15" fill={url('halo')} />
-            <circle r="4.8" fill={url('orb')} stroke="#fff" strokeOpacity="0.7" strokeWidth="1" />
+            <animateMotion dur="30s" repeatCount="indefinite" path="M 496 262 A 236 94 0 1 1 24 262 A 236 94 0 1 1 496 262" />
+            <circle r="12" fill={url('halo')} />
+            <circle r="4.2" fill={url('orb')} stroke="#fff" strokeOpacity="0.7" strokeWidth="0.9" />
           </g>
         )}
       </g>
@@ -345,36 +335,22 @@ export function HeroLines({ className }: { className?: string }) {
           ry="118"
           fill="none"
           stroke={url('gA')}
-          strokeWidth="1.4"
-          opacity="0.5"
+          strokeWidth="1.2"
+          opacity="0.42"
           initial={reduce ? undefined : { opacity: 0 }}
-          animate={{ opacity: 0.5 }}
+          animate={{ opacity: 0.42 }}
           transition={{ duration: 1.2, delay: 0.5 }}
         />
       </g>
 
-      {/* One wire per service label, from the knot to a bead next to the text */}
+      {/* One organic wavy wire per service label, from the knot to a bead next to the text */}
       <g className="hidden xl:block">
         {wires.map((w) => (
           <g key={w.key}>
-            <Chrome d={w.d} grad={w.grad} w={4.6} delay={w.delay} reduce={reduce} url={url} />
-            <Bead x={w.bx} y={w.by} delay={w.delay + 0.75} reduce={reduce} url={url} />
+            <Chrome d={w.d} grad={w.grad} w={4} delay={w.delay} dur={w.dur} reduce={reduce} url={url} />
+            <Bead x={w.bx} y={w.by} delay={w.delay + w.dur * 0.8} seed={w.seed} reduce={reduce} url={url} />
           </g>
         ))}
-      </g>
-
-      {/* Long ribbons into the free space around the knot */}
-      <g className="hidden xl:block">
-        {FLOW.map((r) => (
-          <g key={r.key}>
-            <Chrome d={r.d} grad={r.grad} w={r.w} delay={r.delay} reduce={reduce} glow url={url} />
-            {r.bx !== undefined && r.by !== undefined && (r.key === 'flow-1' || r.key === 'flow-3') && (
-              <Bead x={r.bx} y={r.by} delay={r.delay + 0.9} reduce={reduce} url={url} />
-            )}
-          </g>
-        ))}
-        <Sparkle x={846} y={56} s={0.9} delay={1.1} reduce={reduce} url={url} />
-        <Sparkle x={668} y={572} s={0.75} delay={1.25} reduce={reduce} url={url} />
       </g>
     </svg>
   )

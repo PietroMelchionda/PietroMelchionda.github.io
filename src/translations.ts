@@ -40,7 +40,6 @@ const en = {
     tagsLabel: 'Services',
     tags: {
       videoProducer: 'Video Producer',
-      motionDesign: 'Motion Design',
       videoEditing: 'Video Editing',
       modelling: '3D Modelling',
       animation: '3D Animation',
@@ -187,7 +186,6 @@ const es: Dict = {
     tagsLabel: 'Servicios',
     tags: {
       videoProducer: 'Productor de vídeo',
-      motionDesign: 'Diseño de movimiento',
       videoEditing: 'Edición de vídeo',
       modelling: 'Modelado 3D',
       animation: 'Animación 3D',

@@ -20,21 +20,20 @@ const HEADLINE = ['Pietro', 'Melchionda']
 
 type TagKey = keyof Dict['home']['tags']
 
-/** Service labels scattered at the sides of the chrome knot. */
+/** Service labels scattered at the sides of the chrome knot, each at its own distance. */
 const SIDE_TAGS: { key: TagKey; place: string }[] = [
-  { key: 'videoProducer', place: 'right-full top-[4%] -mr-[4%] text-right sm:mr-3 lg:top-[6%]' },
-  { key: 'modelling', place: 'right-full top-[36%] -mr-[4%] text-right sm:mr-3 lg:top-[38%]' },
-  { key: 'graphicDesign', place: 'right-full top-[68%] -mr-[4%] text-right sm:mr-3 lg:top-[70%]' },
-  { key: 'motionDesign', place: 'left-full top-[8%] -ml-[4%] sm:ml-3 lg:top-[8%]' },
-  { key: 'videoEditing', place: 'left-full top-[40%] -ml-[4%] sm:ml-3 lg:top-[38%]' },
-  { key: 'videoMapping', place: 'left-full top-[72%] -ml-[4%] sm:ml-3 lg:top-[66%]' },
+  { key: 'videoProducer', place: 'right-full top-[4%] -mr-[4%] text-right sm:mr-3 xl:top-[2%] xl:mr-5 2xl:mr-10' },
+  { key: 'modelling', place: 'right-full top-[36%] -mr-[4%] text-right sm:mr-2 xl:top-[39%] xl:mr-9 2xl:mr-14' },
+  { key: 'graphicDesign', place: 'right-full top-[68%] -mr-[4%] text-right sm:mr-3 xl:top-[73%] xl:mr-8 2xl:mr-14' },
+  { key: 'videoEditing', place: 'left-full top-[10%] -ml-[4%] sm:ml-2 xl:top-[23%] xl:ml-5 2xl:ml-10' },
+  { key: 'videoMapping', place: 'left-full top-[42%] -ml-[4%] sm:ml-3 xl:top-[52%] xl:ml-5 2xl:ml-12' },
 ]
 
 /** Service labels under the chrome knot, staggered. */
 const BELOW_TAGS: { key: TagKey; place: string }[] = [
-  { key: 'animation', place: '' },
-  { key: 'generativeAI', place: 'mt-2' },
-  { key: 'aiTooling', place: 'mt-1' },
+  { key: 'animation', place: 'xl:translate-y-1 xl:-translate-x-1' },
+  { key: 'generativeAI', place: 'xl:translate-y-3' },
+  { key: 'aiTooling', place: 'xl:-translate-y-1 xl:translate-x-1' },
 ]
 
 /** Fisher-Yates shuffle: a new order on every page load. */
@@ -54,21 +53,21 @@ function Hero() {
       <Nav />
       <div className="relative flex flex-1 flex-col lg:grid lg:h-[clamp(460px,calc(100svh-420px),660px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr_auto_auto_auto] lg:gap-y-[clamp(0.9rem,2.2svh,1.6rem)]">
         {/* The chrome knot, with the services scattered around it */}
-        <div data-hero-knot className="relative order-3 mx-auto mt-6 mb-16 w-[min(60vw,300px)] sm:mb-12 sm:w-[min(52vw,420px)] lg:absolute lg:top-0 lg:left-[9%] lg:m-0 lg:w-[min(39vw,calc((100svh-420px)*0.85),520px)]">
+        <div data-hero-knot className="relative order-3 mx-auto mt-6 mb-16 aspect-square w-[min(60vw,300px)] sm:mb-12 sm:w-[min(52vw,420px)] lg:absolute lg:top-0 lg:left-[11%] lg:m-0 lg:w-[min(40vw,calc((100svh-420px)*0.88),560px)]">
           <HeroLines />
-          <motion.div initial={{ opacity: 0, scale: 0.9, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.4, ease: EASE }} className="relative z-10">
+          <motion.div initial={{ opacity: 0, scale: 0.9, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.4, ease: EASE }} className="relative z-10 mx-auto w-[88%] pt-[6%]">
             <Holo kind="knot" motion priority />
           </motion.div>
           <ul data-hero-tags aria-label={t.home.tagsLabel} className="caps absolute inset-0 z-20 text-[10px] sm:text-[11px] lg:text-xs">
             {SIDE_TAGS.map(({ key, place }) => (
-              <li key={key} className={cx('absolute w-max max-w-[4rem] sm:max-w-[5.5rem] xl:max-w-[7rem]', place)}>
+              <li key={key} data-tag={key} className={cx('absolute w-max max-w-[4rem] sm:max-w-[5.5rem] xl:max-w-[8.5rem]', place)}>
                 {t.home.tags[key]}
               </li>
             ))}
-            <li className="absolute inset-x-0 top-full mt-2 sm:mt-3">
-              <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 sm:justify-between">
+            <li className="absolute inset-x-0 top-full mt-2 sm:mt-3 lg:mt-4">
+              <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 sm:justify-between lg:gap-x-3 xl:relative xl:left-1/2 xl:w-[min(max(100%,28rem),40vw)] xl:-translate-x-1/2">
                 {BELOW_TAGS.map(({ key, place }) => (
-                  <li key={key} className={cx('max-w-[9rem]', place)}>
+                  <li key={key} data-tag={key} className={cx('max-w-[12rem] lg:whitespace-nowrap', place)}>
                     {t.home.tags[key]}
                   </li>
                 ))}
