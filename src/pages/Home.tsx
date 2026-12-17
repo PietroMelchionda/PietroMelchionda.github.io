@@ -22,11 +22,11 @@ type TagKey = keyof Dict['home']['tags']
 
 /** Service labels scattered at the sides of the chrome knot, each at its own distance. */
 const SIDE_TAGS: { key: TagKey; place: string }[] = [
-  { key: 'videoProducer', place: 'right-full top-[4%] -mr-[4%] text-right sm:mr-3 xl:top-[2%] xl:mr-5 2xl:mr-10' },
   { key: 'modelling', place: 'right-full top-[36%] -mr-[4%] text-right sm:mr-2 xl:top-[39%] xl:mr-9 2xl:mr-14' },
   { key: 'graphicDesign', place: 'right-full top-[68%] -mr-[4%] text-right sm:mr-3 xl:top-[73%] xl:mr-8 2xl:mr-14' },
   { key: 'videoEditing', place: 'left-full top-[10%] -ml-[4%] sm:ml-2 xl:top-[23%] xl:ml-5 2xl:ml-10' },
   { key: 'videoMapping', place: 'left-full top-[42%] -ml-[4%] sm:ml-3 xl:top-[52%] xl:ml-5 2xl:ml-12' },
+  { key: 'videoProducer', place: 'left-full top-[74%] -ml-[4%] sm:ml-3 xl:top-[78%] xl:ml-16 2xl:ml-24' },
 ]
 
 /** Service labels under the chrome knot, staggered. */
