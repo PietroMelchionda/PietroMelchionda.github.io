@@ -303,6 +303,16 @@ export function HeroLines({ className }: { className?: string }) {
           <stop offset="0.55" stopColor="#b9a2ff" stopOpacity="0.18" />
           <stop offset="1" stopColor="#b9a2ff" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id={id('rim')} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0.6" stopColor="#12033f" stopOpacity="0" />
+          <stop offset="0.85" stopColor="#2a0790" stopOpacity="0.38" />
+          <stop offset="1" stopColor="#0e0333" stopOpacity="0.8" />
+        </radialGradient>
+        <radialGradient id={id('shine')} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
+          <stop offset="0.6" stopColor="#ffc4ef" stopOpacity="0.4" />
+          <stop offset="1" stopColor="#93ebff" stopOpacity="0" />
+        </radialGradient>
         <filter id={id('soft')} x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="0.9" />
         </filter>
@@ -351,6 +361,19 @@ export function HeroLines({ className }: { className?: string }) {
             <Bead x={w.bx} y={w.by} delay={w.delay + w.dur * 0.8} seed={w.seed} reduce={reduce} url={url} />
           </g>
         ))}
+        {/* Chrome sphere in front of the wire roots and behind the knot image (z-10), so the wires seem to come out of it */}
+        <motion.g
+          initial={reduce ? undefined : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
+        >
+          <circle cx={KNOT.x} cy={KNOT.y} r="96" fill={url('halo')} />
+          <circle cx={KNOT.x} cy={KNOT.y} r="66" fill={url('orb')} />
+          <circle cx={KNOT.x} cy={KNOT.y} r="66" fill={url('rim')} />
+          <ellipse cx={KNOT.x - 19} cy={KNOT.y - 24} rx="26" ry="15" fill={url('shine')} transform={`rotate(-30 ${KNOT.x - 19} ${KNOT.y - 24})`} />
+          <ellipse cx={KNOT.x + 14} cy={KNOT.y + 34} rx="34" ry="16" fill={url('gB')} opacity="0.55" transform={`rotate(-18 ${KNOT.x + 14} ${KNOT.y + 34})`} />
+          <circle cx={KNOT.x} cy={KNOT.y} r="66" fill="none" stroke={url('gC')} strokeWidth="1.3" opacity="0.75" />
+        </motion.g>
       </g>
     </svg>
   )
