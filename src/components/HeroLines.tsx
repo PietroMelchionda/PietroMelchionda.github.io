@@ -81,7 +81,7 @@ function makeWire(key: string, bx: number, by: number): string {
   const ux = dx / dist
   const uy = dy / dist
   /* Start well inside the knot, so the wire always comes out from behind it. */
-  const r0 = 24 + rand(s, 1) * 34
+  const r0 = 14 + rand(s, 1) * 24
   const ax = KNOT.x + ux * r0
   const ay = KNOT.y + uy * r0
   const cx = bx - ax
@@ -367,12 +367,12 @@ export function HeroLines({ className }: { className?: string }) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
         >
-          <circle cx={KNOT.x} cy={KNOT.y} r="96" fill={url('halo')} />
-          <circle cx={KNOT.x} cy={KNOT.y} r="66" fill={url('orb')} />
-          <circle cx={KNOT.x} cy={KNOT.y} r="66" fill={url('rim')} />
-          <ellipse cx={KNOT.x - 19} cy={KNOT.y - 24} rx="26" ry="15" fill={url('shine')} transform={`rotate(-30 ${KNOT.x - 19} ${KNOT.y - 24})`} />
-          <ellipse cx={KNOT.x + 14} cy={KNOT.y + 34} rx="34" ry="16" fill={url('gB')} opacity="0.55" transform={`rotate(-18 ${KNOT.x + 14} ${KNOT.y + 34})`} />
-          <circle cx={KNOT.x} cy={KNOT.y} r="66" fill="none" stroke={url('gC')} strokeWidth="1.3" opacity="0.75" />
+          <circle cx={KNOT.x} cy={KNOT.y} r="67" fill={url('halo')} />
+          <circle cx={KNOT.x} cy={KNOT.y} r="46" fill={url('orb')} />
+          <circle cx={KNOT.x} cy={KNOT.y} r="46" fill={url('rim')} />
+          <ellipse cx={KNOT.x - 13} cy={KNOT.y - 17} rx="18" ry="10.5" fill={url('shine')} transform={`rotate(-30 ${KNOT.x - 13} ${KNOT.y - 17})`} />
+          <ellipse cx={KNOT.x + 10} cy={KNOT.y + 24} rx="24" ry="11" fill={url('gB')} opacity="0.55" transform={`rotate(-18 ${KNOT.x + 10} ${KNOT.y + 24})`} />
+          <circle cx={KNOT.x} cy={KNOT.y} r="46" fill="none" stroke={url('gC')} strokeWidth="1.1" opacity="0.75" />
         </motion.g>
       </g>
     </svg>
